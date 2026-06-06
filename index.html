@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhivakar G - Professional Portfolio</title>
+    <!-- Google Fonts: DM Serif Display for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/Dhivs.png">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <img src="assets/Dhivs.png" alt="Dhivakar Signature" class="logo-img">
+            </a>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#blog" class="nav-link">Blog</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <button class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home (Hero) Section -->
+    <section id="home" class="hero section dark-section">
+        <div class="hero-particles" id="particles"></div>
+        
+        <div class="container hero-split">
+            <!-- Left Side: Identity & Description -->
+            <div class="hero-text-side fade-up">
+                <h2 class="greeting">Hello, I am</h2>
+                <h1 class="name">Dhivakar G</h1>
+                <p class="hero-desc">Full Stack AI Engineer crafting high-performance digital experiences that merge artificial intelligence with modern web technologies.</p>
+                
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn btn-primary">Explore My Work</a>
+                    <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                </div>
+
+                <div class="hero-mini-stats">
+                    <div class="mini-stat"><strong>25+</strong> Projects</div>
+                    <div class="mini-stat"><strong>3+</strong> Years Exp</div>
+                </div>
+            </div>
+
+            <!-- Right Side: Visuals & Expertise -->
+            <div class="hero-visual-side fade-up delay-1">
+                <div class="visual-box">
+                    <img src="assets/dhivakar.png" alt="Dhivakar" class="main-profile-img">
+                    <div class="floating-expertise">
+                        <div class="exp-badge"><span>9.5</span> UI/UX</div>
+                        <div class="exp-badge"><span>9.0</span> AI Tech</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section section-reveal">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-image fade-up">
+                    <div class="image-box">
+                        <img src="assets/dhivakar.png" alt="Dhivakar" class="about-img">
+                        <div class="img-border"></div>
+                    </div>
+                </div>
+                <div class="about-text fade-up delay-1">
+                    <div class="section-header text-left">
+                        <h2 class="section-title">About Me</h2>
+                        <div class="title-underline left"></div>
+                    </div>
+                    <h3>Passionate Developer & Designer</h3>
+                    <p>I am a creative professional specializing in crafting visually stunning and functionally robust web applications. My approach combines elegant design with clean, efficient code to deliver exceptional digital experiences.</p>
+                    <p>With an eye for detail and a commitment to continuous learning, I strive to stay at the forefront of modern web technologies, bringing innovative solutions to every project.</p>
+                    <a href="assets/Dhivakar_Resume.pdf" target="_blank" class="btn btn-purple mt-4"><i class="fas fa-download"></i> Download Resume</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Integrated Stats Bar -->
+        <div class="stats-bar-integrated">
+            <div class="container">
+                <div class="stats-grid-horizontal fade-up">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="3">0</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="25">0</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="15">0</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section section-reveal">
+        <div class="container">
+            <div class="skills-wrapper">
+                <div class="skills-left fade-up">
+                    <h2 class="section-title text-left">My expert areas</h2>
+                    <p class="section-desc">I specialize in creating high-performance digital solutions by combining technical expertise with creative design. My skillset spans the entire development lifecycle, from initial UI/UX concepts to robust backend integration.</p>
+                    <a href="assets/Dhivakar_Resume.pdf" target="_blank" class="btn btn-purple mt-4">My Resume <i class="far fa-file-alt"></i></a>
+                </div>
+                <div class="skills-right fade-up delay-1">
+                    <div class="skills-tabs">
+                        <button class="tab-btn active" data-tab="skills-content">Skills <i class="fas fa-arrow-up-right-from-square"></i></button>
+                        <button class="tab-btn" data-tab="experience-content">Experience <i class="fas fa-arrow-up-right-from-square"></i></button>
+                        <button class="tab-btn" data-tab="education-content">Education <i class="fas fa-arrow-up-right-from-square"></i></button>
+                    </div>
+                    
+                    <div class="tab-content active" id="skills-content">
+                        <div class="skills-capsule-grid">
+                            <div class="skill-capsule" data-percent="95">
+                                <span>Html & css</span>
+                                <div class="capsule-progress-bg">
+                                    <div class="capsule-progress" style="width: 0%"></div>
+                                </div>
+                                <span class="percent-text">95%</span>
+                            </div>
+                            <div class="skill-capsule" data-percent="90">
+                                <span>Java Scripts</span>
+                                <div class="capsule-progress-bg">
+                                    <div class="capsule-progress" style="width: 0%"></div>
+                                </div>
+                                <span class="percent-text">90%</span>
+                            </div>
+                            <div class="skill-capsule" data-percent="85">
+                                <span>React / Next.js</span>
+                                <div class="capsule-progress-bg">
+                                    <div class="capsule-progress" style="width: 0%"></div>
+                                </div>
+                                <span class="percent-text">85%</span>
+                            </div>
+                            <div class="skill-capsule" data-percent="80">
+                                <span>Node.js / Express</span>
+                                <div class="capsule-progress-bg">
+                                    <div class="capsule-progress" style="width: 0%"></div>
+                                </div>
+                                <span class="percent-text">80%</span>
+                            </div>
+                            <div class="skill-capsule" data-percent="85">
+                                <span>Python / SQL</span>
+                                <div class="capsule-progress-bg">
+                                    <div class="capsule-progress" style="width: 0%"></div>
+                                </div>
+                                <span class="percent-text">85%</span>
+                            </div>
+                            <div class="skill-capsule" data-percent="85">
+                                <span>Figma / UI Design</span>
+                                <div class="capsule-progress-bg">
+                                    <div class="capsule-progress" style="width: 0%"></div>
+                                </div>
+                                <span class="percent-text">85%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="experience-content">
+                        <div class="skills-capsule-grid">
+                            <div class="skill-capsule">Full Stack Dev <strong>(3+ Years)</strong></div>
+                            <div class="skill-capsule">AI Integration <strong>(2 Years)</strong></div>
+                            <div class="skill-capsule">Freelance Projects <strong>(25+)</strong></div>
+                            <div class="skill-capsule">UI/UX Design <strong>(2 Years)</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="education-content">
+                        <div class="skills-capsule-grid">
+                            <div class="skill-capsule">B.E. Computer Science <strong>(Gold Medalist)</strong></div>
+                            <div class="skill-capsule">Full Stack Certification <strong>(2023)</strong></div>
+                            <div class="skill-capsule">AI & ML Specialization <strong>(2024)</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section section-reveal">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Featured Work</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card fade-up">
+                    <div class="project-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070" alt="Agromind AI" class="project-img">
+                        <div class="project-overlay">
+                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Agromind ai</h3>
+                        <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis and predictive insights.</p>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card fade-up delay-1">
+                    <div class="project-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070" alt="DentalVoiceAgent" class="project-img">
+                        <div class="project-overlay">
+                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">DentalVoiceAgent</h3>
+                        <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient management and scheduling.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card fade-up delay-2">
+                    <div class="project-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072" alt="Driver Safety" class="project-img">
+                        <div class="project-overlay">
+                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Driver_Safety</h3>
+                        <p class="project-desc">Full-stack project focused on driver behavior monitoring and real-time safety alerts.</p>
+                        <div class="project-tags">
+                            <span class="tag">Jupyter Notebook</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section dark-section section-reveal">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">My Services</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-up">
+                    <div class="service-icon"><i class="fas fa-desktop"></i></div>
+                    <h3 class="service-title">Web Development</h3>
+                    <p class="service-desc">Building high-performance, responsive websites with modern AI-driven features and seamless interactivity.</p>
+                </div>
+                <div class="service-card fade-up delay-1">
+                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                    <h3 class="service-title">SEO</h3>
+                    <p class="service-desc">Optimizing your digital presence for maximum search visibility, organic growth, and top-tier rankings.</p>
+                </div>
+                <div class="service-card fade-up delay-2">
+                    <div class="service-icon"><i class="fas fa-robot"></i></div>
+                    <h3 class="service-title">AI Integration</h3>
+                    <p class="service-desc">Seamlessly integrating advanced AI models, conversational agents, and automation into your business workflows.</p>
+                </div>
+                <div class="service-card fade-up delay-3">
+                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3 class="service-title">UI/UX Design</h3>
+                    <p class="service-desc">Creating intuitive, stunning user experiences that blend luxury aesthetics with extreme accessibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog section section-reveal">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Latest Articles</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="blog-grid" id="blog-container">
+                <!-- Posts will be loaded here dynamically -->
+                <p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">Loading latest posts from Medium...</p>
+            </div>
+        </div>
+        <div class="decor-element decor-3 hover-rotate"><i class="fas fa-shapes"></i></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section section-reveal">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info fade-up">
+                    <h3>Let's talk about your next project.</h3>
+                    <p>I'm currently available for freelance projects and exciting full-time opportunities. Feel free to reach out!</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="method-details">
+                                <h4>Email</h4>
+                                <span>dhivs838@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="method-details">
+                                <h4>Location</h4>
+                                <span>Chennai, India</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://github.com/Dhivakar2005" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/Dhivakar118241" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <form class="contact-form glass-card fade-up delay-1" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Project Inquiry">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer dark-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col fade-up">
+                    <img src="assets/Dhivs.png" alt="Dhivakar" class="footer-logo-img">
+                    <p class="footer-about">Full Stack AI Engineer dedicated to crafting high-performance, visually stunning digital experiences that merge artificial intelligence with modern web technologies.</p>
+                    <div class="footer-socials">
+                        <a href="https://github.com/Dhivakar2005" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/Dhivakar118241" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col fade-up delay-1">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-up delay-2">
+                    <h4>Core Services</h4>
+                    <ul>
+                        <li><a href="#services">Web Development</a></li>
+                        <li><a href="#services">AI Integration</a></li>
+                        <li><a href="#services">Cloud Solutions</a></li>
+                        <li><a href="#services">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col fade-up delay-3">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Chennai, India</li>
+                        <li><i class="fas fa-envelope"></i> dhivs838@gmail.com</li>
+                        <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; <span id="year"></span> Dhivakar G. All rights reserved.</p>
+                <a href="#home" class="back-to-top" id="back-to-top">
+                    <i class="fas fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
