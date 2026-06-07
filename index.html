@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dhivakar G - Professional Portfolio</title>
-    <!-- Google Fonts: DM Serif Display for headings, Inter for body -->
+    <!-- Google Fonts: DM Serif Display & Prata for headings, Inter for body, Mr De Haviland for script highlights -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Prata&family=Mr+De+Haviland&display=swap"
+        rel="stylesheet">
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/Dhivs.png">
 </head>
+
 <body>
     <!-- Navbar -->
     <header class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#home" class="logo">
-                <img src="assets/Dhivs.png" alt="Dhivakar Signature" class="logo-img">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="assets/Dhivs.png" alt="Dhivakar" class="logo-img">
             </a>
-            <nav class="nav-links">
+            <nav class="nav-links desktop-nav">
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
@@ -30,41 +34,76 @@
                 <a href="#blog" class="nav-link">Blog</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
-            <button class="menu-toggle" id="mobile-menu">
+            <button class="nav-toggle" id="drawer-toggle" aria-label="Toggle Navigation">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </header>
 
+    <!-- Navigation Drawer -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="nav-drawer-header">
+            <a href="#home" class="nav-logo">
+                <img src="assets/Dhivs.png" alt="Dhivakar" class="logo-img" style="filter: none; height: 35px;">
+            </a>
+            <button class="drawer-close" id="drawer-close" aria-label="Close Navigation">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="drawer-links">
+            <a href="#home" class="drawer-link active">Home</a>
+            <a href="#about" class="drawer-link">About</a>
+            <a href="#skills" class="drawer-link">Skills</a>
+            <a href="#projects" class="drawer-link">Projects</a>
+            <a href="#services" class="drawer-link">Services</a>
+            <a href="#blog" class="drawer-link">Blog</a>
+            <a href="#contact" class="drawer-link">Contact</a>
+        </nav>
+        <div class="drawer-footer">
+            <p>Get in touch</p>
+            <div class="drawer-socials">
+                <a href="https://github.com/Dhivakar2005" target="_blank" class="social-icon"><i
+                        class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" class="social-icon"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="https://x.com/Dhivakar118241" target="_blank" class="social-icon"><i
+                        class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"
+                    class="social-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
     <!-- Home (Hero) Section -->
     <section id="home" class="hero section dark-section">
+        <div class="hero-pattern-bg" style="background-image: url('assets/bg.jpeg');"></div>
+        <div class="hero-bg-overlay"></div>
         <div class="hero-particles" id="particles"></div>
-        
-        <div class="container hero-split">
-            <!-- Left Side: Identity & Description -->
-            <div class="hero-text-side fade-up">
-                <h2 class="greeting">Hello, I am</h2>
-                <h1 class="name">Dhivakar G</h1>
-                <p class="hero-desc">Full Stack AI Engineer crafting high-performance digital experiences that merge artificial intelligence with modern web technologies.</p>
-                
-                <div class="hero-ctas">
-                    <a href="#projects" class="btn btn-primary">Explore My Work</a>
-                    <a href="#contact" class="btn btn-outline">Let's Talk</a>
-                </div>
 
-                <div class="hero-mini-stats">
-                    <div class="mini-stat"><strong>25+</strong> Projects</div>
-                    <div class="mini-stat"><strong>3+</strong> Years Exp</div>
+        <div class="container hero-split">
+            <!-- Left Column: Text -->
+            <div class="hero-text-side fade-up">
+
+                <h1 class="hero-headline">Hi, I'm Dhivakar <br> Full Stack AI & <br> <span class="highlight-text">Web
+                        Developer</span></h1>
+                <p class="hero-bio">Passionate about crafting high-performance digital experiences that merge artificial
+                    intelligence with modern web technologies.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-hero-works glow-btn">
+                        <span class="btn-text">See my works</span>
+                        <span class="btn-arrow-icon"><i class="fas fa-arrow-right"></i></span>
+                    </a>
                 </div>
             </div>
 
-            <!-- Right Side: Visuals & Expertise -->
+            <!-- Right Column: Visuals -->
             <div class="hero-visual-side fade-up delay-1">
-                <div class="visual-box">
-                    <img src="assets/dhivakar.png" alt="Dhivakar" class="main-profile-img">
-                    <div class="floating-expertise">
-                        <div class="exp-badge"><span>9.5</span> UI/UX</div>
-                        <div class="exp-badge"><span>9.0</span> AI Tech</div>
+                <div class="visual-box glass-pedestal">
+                    <img src="assets/dhivakar.png" alt="Dhivakar G" class="main-profile-img">
+                    <div class="floating-badges">
+                        <div class="tech-badge badge-1"><i class="fas fa-brain"></i> AI Engineer</div>
+                        <div class="tech-badge badge-2"><i class="fab fa-react"></i> Full Stack</div>
                     </div>
                 </div>
             </div>
@@ -87,17 +126,78 @@
                         <div class="title-underline left"></div>
                     </div>
                     <h3>Passionate Developer & Designer</h3>
-                    <p>I am a creative professional specializing in crafting visually stunning and functionally robust web applications. My approach combines elegant design with clean, efficient code to deliver exceptional digital experiences.</p>
-                    <p>With an eye for detail and a commitment to continuous learning, I strive to stay at the forefront of modern web technologies, bringing innovative solutions to every project.</p>
-                    <a href="assets/Dhivakar_Resume.pdf" target="_blank" class="btn btn-purple mt-4"><i class="fas fa-download"></i> Download Resume</a>
+                    <p>I am a creative professional specializing in crafting visually stunning and functionally robust
+                        web applications. My approach combines elegant design with clean, efficient code to deliver
+                        exceptional digital experiences.</p>
+                    <p>With an eye for detail and a commitment to continuous learning, I strive to stay at the forefront
+                        of modern web technologies, bringing innovative solutions to every project.</p>
+                    <a href="assets/Dhivakar_Resume.pdf" target="_blank" class="btn btn-purple mt-4"><i
+                            class="fas fa-download"></i> Download Resume</a>
                 </div>
             </div>
         </div>
-        
+
         <!-- Integrated Stats Bar -->
         <div class="stats-bar-integrated">
             <div class="container">
                 <div class="stats-grid-horizontal fade-up">
+                    <!-- Corner Designs (Water Drop Blast) -->
+                    <!-- Top Left -->
+                    <svg class="stats-corner stats-corner-tl" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,12 C12,14.2 10.2,16 8,16 C5.8,16 4,14.2 4,12 C4,8.5 8,4 8,4 C8,4 12,8.5 12,12 Z"
+                            fill="var(--accent-color)" />
+                        <path d="M22,8 C22,9.1 21.1,10 20,10 C18.9,10 18,9.1 18,8 C18,5.5 20,3 20,3 C20,3 22,5.5 22,8 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M8,22 C9.1,22 10,21.1 10,20 C10,18.9 9.1,18 8,18 C5.5,18 3,20 3,20 C3,20 5.5,22 8,22 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M2,15 A 13,13 0 0 0 15,2" stroke="var(--accent-color)" stroke-width="2"
+                            stroke-linecap="round" fill="none" />
+                        <path d="M5,25 A 20,20 0 0 0 25,5" stroke="var(--secondary-color)" stroke-dasharray="2 4"
+                            stroke-width="1.5" stroke-linecap="round" fill="none" />
+                    </svg>
+                    <!-- Top Right -->
+                    <svg class="stats-corner stats-corner-tr" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,12 C12,14.2 10.2,16 8,16 C5.8,16 4,14.2 4,12 C4,8.5 8,4 8,4 C8,4 12,8.5 12,12 Z"
+                            fill="var(--accent-color)" />
+                        <path d="M22,8 C22,9.1 21.1,10 20,10 C18.9,10 18,9.1 18,8 C18,5.5 20,3 20,3 C20,3 22,5.5 22,8 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M8,22 C9.1,22 10,21.1 10,20 C10,18.9 9.1,18 8,18 C5.5,18 3,20 3,20 C3,20 5.5,22 8,22 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M2,15 A 13,13 0 0 0 15,2" stroke="var(--accent-color)" stroke-width="2"
+                            stroke-linecap="round" fill="none" />
+                        <path d="M5,25 A 20,20 0 0 0 25,5" stroke="var(--secondary-color)" stroke-dasharray="2 4"
+                            stroke-width="1.5" stroke-linecap="round" fill="none" />
+                    </svg>
+                    <!-- Bottom Left -->
+                    <svg class="stats-corner stats-corner-bl" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,12 C12,14.2 10.2,16 8,16 C5.8,16 4,14.2 4,12 C4,8.5 8,4 8,4 C8,4 12,8.5 12,12 Z"
+                            fill="var(--accent-color)" />
+                        <path d="M22,8 C22,9.1 21.1,10 20,10 C18.9,10 18,9.1 18,8 C18,5.5 20,3 20,3 C20,3 22,5.5 22,8 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M8,22 C9.1,22 10,21.1 10,20 C10,18.9 9.1,18 8,18 C5.5,18 3,20 3,20 C3,20 5.5,22 8,22 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M2,15 A 13,13 0 0 0 15,2" stroke="var(--accent-color)" stroke-width="2"
+                            stroke-linecap="round" fill="none" />
+                        <path d="M5,25 A 20,20 0 0 0 25,5" stroke="var(--secondary-color)" stroke-dasharray="2 4"
+                            stroke-width="1.5" stroke-linecap="round" fill="none" />
+                    </svg>
+                    <!-- Bottom Right -->
+                    <svg class="stats-corner stats-corner-br" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,12 C12,14.2 10.2,16 8,16 C5.8,16 4,14.2 4,12 C4,8.5 8,4 8,4 C8,4 12,8.5 12,12 Z"
+                            fill="var(--accent-color)" />
+                        <path d="M22,8 C22,9.1 21.1,10 20,10 C18.9,10 18,9.1 18,8 C18,5.5 20,3 20,3 C20,3 22,5.5 22,8 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M8,22 C9.1,22 10,21.1 10,20 C10,18.9 9.1,18 8,18 C5.5,18 3,20 3,20 C3,20 5.5,22 8,22 Z"
+                            fill="var(--secondary-color)" />
+                        <path d="M2,15 A 13,13 0 0 0 15,2" stroke="var(--accent-color)" stroke-width="2"
+                            stroke-linecap="round" fill="none" />
+                        <path d="M5,25 A 20,20 0 0 0 25,5" stroke="var(--secondary-color)" stroke-dasharray="2 4"
+                            stroke-width="1.5" stroke-linecap="round" fill="none" />
+                    </svg>
                     <div class="stat-item">
                         <h3 class="counter" data-target="3">0</h3>
                         <p>Years Experience</p>
@@ -124,16 +224,22 @@
             <div class="skills-wrapper">
                 <div class="skills-left fade-up">
                     <h2 class="section-title text-left">My expert areas</h2>
-                    <p class="section-desc">I specialize in creating high-performance digital solutions by combining technical expertise with creative design. My skillset spans the entire development lifecycle, from initial UI/UX concepts to robust backend integration.</p>
-                    <a href="assets/Dhivakar_Resume.pdf" target="_blank" class="btn btn-purple mt-4">My Resume <i class="far fa-file-alt"></i></a>
+                    <p class="section-desc">I specialize in creating high-performance digital solutions by combining
+                        technical expertise with creative design. My skillset spans the entire development lifecycle,
+                        from initial UI/UX concepts to robust backend integration.</p>
+                    <a href="assets/Dhivakar_Resume.pdf" target="_blank" class="btn btn-purple mt-4">My Resume <i
+                            class="far fa-file-alt"></i></a>
                 </div>
                 <div class="skills-right fade-up delay-1">
                     <div class="skills-tabs">
-                        <button class="tab-btn active" data-tab="skills-content">Skills <i class="fas fa-arrow-up-right-from-square"></i></button>
-                        <button class="tab-btn" data-tab="experience-content">Experience <i class="fas fa-arrow-up-right-from-square"></i></button>
-                        <button class="tab-btn" data-tab="education-content">Education <i class="fas fa-arrow-up-right-from-square"></i></button>
+                        <button class="tab-btn active" data-tab="skills-content">Skills <i
+                                class="fas fa-arrow-up-right-from-square"></i></button>
+                        <button class="tab-btn" data-tab="experience-content">Experience <i
+                                class="fas fa-arrow-up-right-from-square"></i></button>
+                        <button class="tab-btn" data-tab="education-content">Education <i
+                                class="fas fa-arrow-up-right-from-square"></i></button>
                     </div>
-                    
+
                     <div class="tab-content active" id="skills-content">
                         <div class="skills-capsule-grid">
                             <div class="skill-capsule" data-percent="95">
@@ -182,19 +288,55 @@
                     </div>
 
                     <div class="tab-content" id="experience-content">
-                        <div class="skills-capsule-grid">
-                            <div class="skill-capsule">Full Stack Dev <strong>(3+ Years)</strong></div>
-                            <div class="skill-capsule">AI Integration <strong>(2 Years)</strong></div>
-                            <div class="skill-capsule">Freelance Projects <strong>(25+)</strong></div>
-                            <div class="skill-capsule">UI/UX Design <strong>(2 Years)</strong></div>
+                        <div class="experience-grid">
+                            <div class="experience-card">
+                                <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
+                                <div class="exp-info">
+                                    <span class="exp-duration">June 2025 – July 2025</span>
+                                    <h3 class="exp-title">Front-End Development Intern</h3>
+                                    <p class="exp-company">Infygain Technologies</p>
+                                    <!-- <ul class="exp-points">
+                                        <li>Developed responsive user interfaces using HTML, CSS, and JavaScript while collaborating with developers.</li>
+                                        <li>Created a movie ticket booking app with showtime selection and seat booking features.</li>
+                                    </ul> -->
+                                </div>
+                            </div>
+                            <div class="experience-card">
+                                <div class="exp-icon"><i class="fas fa-trophy"></i></div>
+                                <div class="exp-info">
+                                    <span class="exp-duration">Sep 2024</span>
+                                    <h3 class="exp-title">Hackathon Participant</h3>
+                                    <p class="exp-company">KPRIET 24-Hour Hackathon (VYNFEAST)</p>
+                                    <!-- <ul class="exp-points">
+                                        <li>Participated in a 24-hour hackathon and helped build an AI-based Smart Shopping Assistant.</li>
+                                        <li>Showed teamwork, problem-solving, and quick development skills.</li>
+                                    </ul> -->
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="tab-content" id="education-content">
-                        <div class="skills-capsule-grid">
-                            <div class="skill-capsule">B.E. Computer Science <strong>(Gold Medalist)</strong></div>
-                            <div class="skill-capsule">Full Stack Certification <strong>(2023)</strong></div>
-                            <div class="skill-capsule">AI & ML Specialization <strong>(2024)</strong></div>
+                        <div class="education-grid">
+                            <div class="education-card">
+                                <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="edu-info">
+                                    <span class="edu-duration">Sep 2023 – Present</span>
+                                    <h3 class="edu-school">ANNA UNIVERSITY REGIONAL CAMPUS – COIMBATORE</h3>
+                                    <p class="edu-degree">B.Tech-Artificial Intelligence & Data Science</p>
+                                    <span class="edu-location"><i class="fas fa-map-marker-alt"></i> Tamil Nadu</span>
+                                </div>
+                            </div>
+                            <div class="education-card">
+                                <div class="edu-icon"><i class="fas fa-school"></i></div>
+                                <div class="edu-info">
+                                    <span class="edu-duration">Grad. Apr 2023</span>
+                                    <h3 class="edu-school">RAVILLA K.R.A VIDHYASHRAM MATRICULATION HIGHER SECONDARY
+                                        SCHOOL</h3>
+                                    <p class="edu-degree">Higher Secondary Education</p>
+                                    <span class="edu-location"><i class="fas fa-map-marker-alt"></i> Tamil Nadu</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -213,14 +355,17 @@
                 <!-- Project 1 -->
                 <div class="project-card fade-up">
                     <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070" alt="Agromind AI" class="project-img">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070"
+                            alt="Agromind AI" class="project-img">
                         <div class="project-overlay">
-                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank"
+                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Agromind ai</h3>
-                        <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis and predictive insights.</p>
+                        <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis and
+                            predictive insights.</p>
                         <div class="project-tags">
                             <span class="tag">JavaScript</span>
                         </div>
@@ -230,14 +375,17 @@
                 <!-- Project 2 -->
                 <div class="project-card fade-up delay-1">
                     <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070" alt="DentalVoiceAgent" class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070"
+                            alt="DentalVoiceAgent" class="project-img">
                         <div class="project-overlay">
-                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank"
+                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">DentalVoiceAgent</h3>
-                        <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient management and scheduling.</p>
+                        <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient
+                            management and scheduling.</p>
                         <div class="project-tags">
                             <span class="tag">Python</span>
                         </div>
@@ -247,14 +395,17 @@
                 <!-- Project 3 -->
                 <div class="project-card fade-up delay-2">
                     <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072" alt="Driver Safety" class="project-img">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072"
+                            alt="Driver Safety" class="project-img">
                         <div class="project-overlay">
-                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank"
+                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                     <div class="project-info">
                         <h3 class="project-title">Driver_Safety</h3>
-                        <p class="project-desc">Full-stack project focused on driver behavior monitoring and real-time safety alerts.</p>
+                        <p class="project-desc">Full-stack project focused on driver behavior monitoring and real-time
+                            safety alerts.</p>
                         <div class="project-tags">
                             <span class="tag">Jupyter Notebook</span>
                         </div>
@@ -266,33 +417,106 @@
 
     <!-- Services Section -->
     <section id="services" class="services section dark-section section-reveal">
-        <div class="container">
-            <div class="section-header fade-up">
-                <h2 class="section-title">My Services</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="services-grid">
-                <div class="service-card fade-up">
-                    <div class="service-icon"><i class="fas fa-desktop"></i></div>
-                    <h3 class="service-title">Web Development</h3>
-                    <p class="service-desc">Building high-performance, responsive websites with modern AI-driven features and seamless interactivity.</p>
-                </div>
-                <div class="service-card fade-up delay-1">
-                    <div class="service-icon"><i class="fas fa-search"></i></div>
-                    <h3 class="service-title">SEO</h3>
-                    <p class="service-desc">Optimizing your digital presence for maximum search visibility, organic growth, and top-tier rankings.</p>
-                </div>
-                <div class="service-card fade-up delay-2">
-                    <div class="service-icon"><i class="fas fa-robot"></i></div>
-                    <h3 class="service-title">AI Integration</h3>
-                    <p class="service-desc">Seamlessly integrating advanced AI models, conversational agents, and automation into your business workflows.</p>
-                </div>
-                <div class="service-card fade-up delay-3">
-                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
-                    <h3 class="service-title">UI/UX Design</h3>
-                    <p class="service-desc">Creating intuitive, stunning user experiences that blend luxury aesthetics with extreme accessibility.</p>
+        <div class="services-border services-border-top">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <defs>
+                    <filter id="torn-paper-top" x="-20%" y="-20%" width="140%" height="140%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.04" numOctaves="5" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R"
+                            yChannelSelector="G" />
+                    </filter>
+                </defs>
+                <path d="M-50,-20 L1490,-20 L1490,40 Q1080,50 720,40 Q360,30 -50,40 Z" fill="var(--bg-color)"
+                    filter="url(#torn-paper-top)" />
+            </svg>
+        </div>
+        <div class="container services-split">
+            <!-- Left Side: Title & Description -->
+            <div class="services-header-side fade-up">
+                <span class="services-subtitle">What I Offer</span>
+                <h2 class="section-title text-left">My Services</h2>
+                <p class="services-desc">I deliver exceptional digital solutions tailored to your needs, combining
+                    high-end design with cutting-edge engineering.</p>
+                <div class="services-nav">
+                    <button class="nav-btn prev" id="services-prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn next" id="services-next"><i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
+
+            <!-- Right Side: Scrollable Cards -->
+            <div class="services-cards-side fade-up delay-1">
+                <div class="services-slider-container" id="services-slider">
+                    <!-- Card 1 -->
+                    <div class="service-card">
+                        <div class="corner-tick"></div>
+                        <div class="service-header">
+                            <div class="service-icon-box">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <span class="service-price">From $999</span>
+                        </div>
+                        <h3 class="service-title">Web Dev</h3>
+                        <p class="service-desc">Building high-performance, responsive websites with modern AI-driven
+                            features and seamless interactivity.</p>
+                        <a href="#contact" class="btn service-btn">Get Started</a>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="service-card">
+                        <div class="corner-tick"></div>
+                        <div class="service-header">
+                            <div class="service-icon-box">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <span class="service-price">From $499</span>
+                        </div>
+                        <h3 class="service-title">SEO</h3>
+                        <p class="service-desc">Optimizing your digital presence for maximum search visibility, organic
+                            growth, and top-tier rankings.</p>
+                        <a href="#contact" class="btn service-btn">Get Started</a>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="service-card">
+                        <div class="corner-tick"></div>
+                        <div class="service-header">
+                            <div class="service-icon-box">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <span class="service-price">From $1499</span>
+                        </div>
+                        <h3 class="service-title">AI Integration</h3>
+                        <p class="service-desc">Seamlessly integrating advanced AI models, conversational agents, and
+                            automation into your workflows.</p>
+                        <a href="#contact" class="btn service-btn">Get Started</a>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="service-card">
+                        <div class="corner-tick"></div>
+                        <div class="service-header">
+                            <div class="service-icon-box">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <span class="service-price">From $799</span>
+                        </div>
+                        <h3 class="service-title">UI/UX Design</h3>
+                        <p class="service-desc">Creating intuitive, stunning user experiences that blend luxury
+                            aesthetics with extreme accessibility.</p>
+                        <a href="#contact" class="btn service-btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="services-border services-border-bottom">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <defs>
+                    <filter id="torn-paper-bottom" x="-20%" y="-20%" width="140%" height="140%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.04" numOctaves="5" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R"
+                            yChannelSelector="G" />
+                    </filter>
+                </defs>
+                <path d="M-50,100 L1490,100 L1490,40 Q1080,30 720,40 Q360,50 -50,40 Z" fill="var(--bg-color)"
+                    filter="url(#torn-paper-bottom)" />
+            </svg>
         </div>
     </section>
 
@@ -303,12 +527,13 @@
                 <h2 class="section-title">Latest Articles</h2>
                 <div class="title-underline"></div>
             </div>
-            <div class="blog-grid" id="blog-container">
-                <!-- Posts will be loaded here dynamically -->
-                <p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">Loading latest posts from Medium...</p>
+            <div class="blog-split-container" id="blog-container">
+                <div class="blog-loading">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    <p>Fetching recently posted articles...</p>
+                </div>
             </div>
         </div>
-        <div class="decor-element decor-3 hover-rotate"><i class="fas fa-shapes"></i></div>
     </section>
 
     <!-- Contact Section -->
@@ -321,8 +546,9 @@
             <div class="contact-wrapper">
                 <div class="contact-info fade-up">
                     <h3>Let's talk about your next project.</h3>
-                    <p>I'm currently available for freelance projects and exciting full-time opportunities. Feel free to reach out!</p>
-                    
+                    <p>I'm currently available for freelance projects and exciting full-time opportunities. Feel free to
+                        reach out!</p>
+
                     <div class="contact-methods">
                         <div class="contact-method">
                             <div class="method-icon"><i class="fas fa-envelope"></i></div>
@@ -339,15 +565,19 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="social-links">
-                        <a href="https://github.com/Dhivakar2005" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://x.com/Dhivakar118241" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/Dhivakar2005" target="_blank" class="social-icon"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" class="social-icon"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/Dhivakar118241" target="_blank" class="social-icon"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"
+                            class="social-icon"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
-                
+
                 <form class="contact-form glass-card fade-up delay-1" id="contact-form">
                     <div class="form-group">
                         <label for="name">Name</label>
@@ -363,9 +593,11 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project..."></textarea>
+                        <textarea id="message" name="message" rows="4" required
+                            placeholder="Tell me about your project..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <button type="submit" class="btn btn-primary submit-btn">Send Message <i
+                            class="fas fa-paper-plane"></i></button>
                 </form>
             </div>
         </div>
@@ -377,12 +609,16 @@
             <div class="footer-grid">
                 <div class="footer-col fade-up">
                     <img src="assets/Dhivs.png" alt="Dhivakar" class="footer-logo-img">
-                    <p class="footer-about">Full Stack AI Engineer dedicated to crafting high-performance, visually stunning digital experiences that merge artificial intelligence with modern web technologies.</p>
+                    <p class="footer-about">Full Stack AI Engineer dedicated to crafting high-performance, visually
+                        stunning digital experiences that merge artificial intelligence with modern web technologies.
+                    </p>
                     <div class="footer-socials">
                         <a href="https://github.com/Dhivakar2005" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank"><i
+                                class="fab fa-linkedin-in"></i></a>
                         <a href="https://x.com/Dhivakar118241" target="_blank"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
                     </div>
                 </div>
                 <div class="footer-col fade-up delay-1">
@@ -424,4 +660,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

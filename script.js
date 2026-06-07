@@ -1,35 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu');
-    const navLinks = document.querySelector('.nav-links');
+    const drawerToggle = document.getElementById('drawer-toggle');
+    const drawerClose = document.getElementById('drawer-close');
+    const navDrawer = document.getElementById('nav-drawer');
+    const drawerOverlay = document.getElementById('drawer-overlay');
 
-    mobileMenuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        const icon = mobileMenuBtn.querySelector('i');
-        if (navLinks.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
-        } else {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-        }
-    });
+    if (drawerToggle && navDrawer) {
+        drawerToggle.addEventListener('click', () => {
+            navDrawer.classList.add('active');
+            if(drawerOverlay) drawerOverlay.classList.add('active');
+        });
+    }
+
+    if (drawerClose && navDrawer) {
+        drawerClose.addEventListener('click', () => {
+            navDrawer.classList.remove('active');
+            if(drawerOverlay) drawerOverlay.classList.remove('active');
+        });
+    }
+
+    if (drawerOverlay && navDrawer) {
+        drawerOverlay.addEventListener('click', () => {
+            navDrawer.classList.remove('active');
+            drawerOverlay.classList.remove('active');
+        });
+    }
 
     // Close mobile menu when clicking a link
-    document.querySelectorAll('.nav-link').forEach(link => {
+    document.querySelectorAll('.drawer-link').forEach(link => {
         link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            if(mobileMenuBtn.querySelector('i')) {
-                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
-                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
-            }
+            if(navDrawer) navDrawer.classList.remove('active');
+            if(drawerOverlay) drawerOverlay.classList.remove('active');
         });
     });
 
     // 2. Sticky Navbar & Active Link
     const navbar = document.getElementById('navbar');
     const sections = document.querySelectorAll('section');
-    const navItems = document.querySelectorAll('.nav-link');
+    const navItems = document.querySelectorAll('.drawer-link, .nav-link');
 
     window.addEventListener('scroll', () => {
         // Sticky Navbar
@@ -235,66 +243,221 @@ document.addEventListener('DOMContentLoaded', () => {
     const mediumRssUrl = 'https://medium.com/feed/@dhivs25';
     const rss2jsonApi = `https://api.rss2json.com/v1/api.json?rss_url=${mediumRssUrl}`;
 
+    // Premium Predefined Fallback Posts to pad the list up to 5 items or act as backup
+    const fallbackBlogs = [
+        {
+            title: "Harness Engineering: The Complete Guide",
+            pubDate: "2026-05-13 13:18:22",
+            link: "https://medium.com/@dhivs25",
+            author: "Dhivakar",
+            thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800",
+            description: "Modern software delivery has evolved far beyond manual deployments and shell scripts. Today’s organizations deploy applications across cloud platforms, Kubernetes clusters, microservices, and global infrastructures requiring automation, intelligence, security, and scalability. This is where Harness Engineering becomes important."
+        },
+        {
+            title: "Feature Engineering in Machine Learning: A Complete Practical Guide",
+            pubDate: "2026-05-03 06:20:47",
+            link: "https://medium.com/@dhivs25",
+            author: "Dhivakar",
+            thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800",
+            description: "Feature engineering is one of the most important steps in the machine learning pipeline. Even the most advanced algorithms perform poorly when the input data is noisy, inconsistent, or lacks meaningful features. In this blog, we’ll walk through the complete feature engineering pipeline."
+        },
+        {
+            title: "Google’s Gemma 4 Just Changed the Rules of Open-Source AI",
+            pubDate: "2026-04-10 17:59:47",
+            link: "https://medium.com/@dhivs25",
+            author: "Dhivakar",
+            thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800",
+            description: "Google's Gemma 4 has officially dropped, and it represents a massive leap forward for open-source large language models. It combines a multimodal, multilingual architecture with efficient design principles, enabling deployment across devices ranging from mobile phones to data centers."
+        },
+        {
+            title: "Building Responsive AI Interfaces: A Guide to Glassmorphism and Micro-Animations",
+            pubDate: "2026-03-25 10:15:00",
+            link: "https://medium.com/@dhivs25",
+            author: "Dhivakar",
+            thumbnail: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800",
+            description: "Creating user interfaces for AI products requires balancing density of information with aesthetic simplicity. Learn how to implement luxury glassmorphism, fluid interactive hover states, and subtle micro-animations to keep your users engaged."
+        },
+        {
+            title: "Deploying Full-Stack AI Apps: Best Practices for Scale and Latency",
+            pubDate: "2026-02-14 08:30:00",
+            link: "https://medium.com/@dhivs25",
+            author: "Dhivakar",
+            thumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800",
+            description: "When connecting web applications to large language models or vector databases, performance bottlenecks can ruin the user experience. Here are optimization strategies for deploying full-stack AI applications with low latency and high scalability."
+        }
+    ];
+
     async function fetchMediumPosts() {
         if (!blogContainer) return;
 
+        let posts = [];
         try {
             const response = await fetch(rss2jsonApi);
             const data = await response.json();
 
-            if (data.status === 'ok') {
-                blogContainer.innerHTML = '';
-                // Get only first 3 posts
-                const posts = data.items.slice(0, 3);
-
-                posts.forEach((post, index) => {
-                    const date = new Date(post.pubDate).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric'
-                    });
-
-                    // Extract first image from content if thumbnail is missing
-                    let imageUrl = post.thumbnail;
+            if (data.status === 'ok' && data.items && data.items.length > 0) {
+                // Parse items from API
+                posts = data.items.map(item => {
+                    // Extract first image from description if thumbnail is missing
+                    let imageUrl = item.thumbnail;
                     if (!imageUrl || imageUrl.includes('stat?event')) {
                         const div = document.createElement('div');
-                        div.innerHTML = post.content;
+                        div.innerHTML = item.content || item.description;
                         const img = div.querySelector('img');
-                        imageUrl = img ? img.src : 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+                        imageUrl = img ? img.src : '';
                     }
 
                     // Clean description (remove HTML tags)
                     const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = post.description;
-                    let excerpt = tempDiv.textContent || tempDiv.innerText || "";
-                    excerpt = excerpt.substring(0, 70) + '...';
+                    tempDiv.innerHTML = item.description || item.content || '';
+                    let excerpt = tempDiv.textContent || tempDiv.innerText || '';
+                    excerpt = excerpt.trim();
 
-                    const article = document.createElement('article');
-                    article.className = `blog-card glass-card fade-up visible`;
-                    article.style.transitionDelay = `${index * 0.1}s`;
-
-                    article.innerHTML = `
-                        <div class="blog-img">
-                            <img src="${imageUrl}" alt="${post.title}" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
-                        </div>
-                        <div class="blog-content">
-                            <div class="blog-meta">
-                                <span><i class="far fa-calendar-alt"></i> ${date}</span>
-                                <span><i class="far fa-user"></i> ${post.author}</span>
-                            </div>
-                            <h3 class="blog-title"><a href="${post.link}" target="_blank">${post.title}</a></h3>
-                            <p class="blog-excerpt">${excerpt}</p>
-                            <a href="${post.link}" target="_blank" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    `;
-                    blogContainer.appendChild(article);
+                    return {
+                        title: item.title,
+                        pubDate: item.pubDate,
+                        link: item.link,
+                        author: item.author || "Dhivakar",
+                        thumbnail: imageUrl,
+                        description: excerpt
+                    };
                 });
-            } else {
-                throw new Error('Failed to fetch posts');
             }
         } catch (error) {
-            console.error('Error fetching Medium posts:', error);
-            blogContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">Unable to load posts. <a href="https://medium.com/@dhivs25" target="_blank" style="color: var(--accent-color);">Visit my Medium profile</a></p>';
+            console.error('Error fetching Medium posts, using fallbacks:', error);
+        }
+
+        // Pad with fallback posts if we have fewer than 3
+        if (posts.length < 3) {
+            const needed = 3 - posts.length;
+            // Filter out fallback blogs that have titles already in the posts list (avoid duplicates)
+            const availableFallbacks = fallbackBlogs.filter(fb => 
+                !posts.some(p => p.title.toLowerCase() === fb.title.toLowerCase())
+            );
+            
+            // Add the needed number of fallback posts
+            for (let i = 0; i < needed && i < availableFallbacks.length; i++) {
+                posts.push(availableFallbacks[i]);
+            }
+        }
+
+        // Limit to exactly 3 posts
+        posts = posts.slice(0, 3);
+
+        renderSplitBlog(posts);
+    }
+
+    function renderSplitBlog(posts) {
+        if (!blogContainer) return;
+        blogContainer.innerHTML = '';
+
+        // Create detail pane (left)
+        const detailPane = document.createElement('div');
+        detailPane.className = 'blog-detail-pane animating';
+
+        // Create list pane (right)
+        const listPane = document.createElement('div');
+        listPane.className = 'blog-list-pane';
+        
+        listPane.innerHTML = `
+            <h4 class="blog-list-header">Recent Publications</h4>
+            <div class="blog-list-items"></div>
+        `;
+
+        blogContainer.appendChild(detailPane);
+        blogContainer.appendChild(listPane);
+
+        const listItemsContainer = listPane.querySelector('.blog-list-items');
+
+        // Helper to format date
+        const formatDate = (dateStr) => {
+            try {
+                // Handle different formats: e.g. "2026-05-13 13:18:22" or ISO date
+                const dateObj = new Date(dateStr.replace(/-/g, '/')); // replace for Safari compatibility
+                return dateObj.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                return dateStr;
+            }
+        };
+
+        // Render the details of a single post
+        const updateDetailPane = (post) => {
+            const date = formatDate(post.pubDate);
+            const imageUrl = post.thumbnail || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            
+            // Limit excerpt to ~180 characters for neat layout
+            let excerpt = post.description || '';
+            if (excerpt.length > 220) {
+                excerpt = excerpt.substring(0, 220) + '...';
+            }
+
+            detailPane.innerHTML = `
+                <div class="blog-detail-card">
+                    <div class="blog-detail-img">
+                        <img src="${imageUrl}" alt="${post.title}" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="blog-detail-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${date}</span>
+                            <span><i class="far fa-user"></i> ${post.author}</span>
+                        </div>
+                        <h3 class="blog-detail-title">${post.title}</h3>
+                        <p class="blog-detail-excerpt">${excerpt}</p>
+                        <a href="${post.link}" target="_blank" class="btn btn-purple">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Render list of headings on the right
+        posts.forEach((post, index) => {
+            const date = formatDate(post.pubDate);
+            const item = document.createElement('div');
+            item.className = `blog-list-item ${index === 0 ? 'active' : ''}`;
+            item.innerHTML = `
+                <div class="blog-list-item-num">0${index + 1}</div>
+                <div class="blog-list-item-info">
+                    <span class="blog-list-item-date">${date}</span>
+                    <h4 class="blog-list-item-title">${post.title}</h4>
+                </div>
+                <i class="fas fa-chevron-right blog-list-item-arrow"></i>
+            `;
+
+            // Click listener to change active post
+            item.addEventListener('click', () => {
+                // Do nothing if already active
+                if (item.classList.contains('active')) return;
+
+                // Deactivate current active item
+                listPane.querySelector('.blog-list-item.active').classList.remove('active');
+                // Activate clicked item
+                item.classList.add('active');
+
+                // Trigger smooth detail transition
+                detailPane.classList.remove('animating');
+                void detailPane.offsetWidth; // Force reflow
+                updateDetailPane(post);
+                detailPane.classList.add('animating');
+            });
+
+            listItemsContainer.appendChild(item);
+        });
+
+        // Add 'Read More on Medium' button below list items
+        const viewAllBtn = document.createElement('a');
+        viewAllBtn.href = "https://medium.com/@dhivs25";
+        viewAllBtn.target = "_blank";
+        viewAllBtn.className = "blog-view-all-btn";
+        viewAllBtn.innerHTML = `Read More <i class="fas fa-external-link-alt"></i>`;
+        listPane.appendChild(viewAllBtn);
+
+        // Initialize with first post details
+        if (posts.length > 0) {
+            updateDetailPane(posts[0]);
         }
     }
 
@@ -420,6 +583,27 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById(tabId).classList.add('active');
         });
     });
+
+    // 10. Services Slider
+    const slider = document.getElementById('services-slider');
+    const prevBtn = document.getElementById('services-prev');
+    const nextBtn = document.getElementById('services-next');
+
+    if (slider && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+            slider.scrollBy({
+                left: -344, // width of card (320px) + gap (24px)
+                behavior: 'smooth'
+            });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            slider.scrollBy({
+                left: 344,
+                behavior: 'smooth'
+            });
+        });
+    }
 
     // fetchGitHubProjects(); // Commented out to keep manual HTML control
 });
