@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <h3 class="blog-detail-title">${post.title}</h3>
                         <p class="blog-detail-excerpt">${excerpt}</p>
-                        <a href="${post.link}" target="_blank" class="btn btn-purple">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                        <a href="${post.link}" target="_blank" class="btn btn-purple blog-read-btn">Read Full Article <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             `;
