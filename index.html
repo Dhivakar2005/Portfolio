@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dhivakar G - Professional Portfolio</title>
-    <!-- Google Fonts: DM Serif Display & Prata for headings, Inter for body, Mr De Haviland for script highlights -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -85,8 +84,9 @@
             <!-- Left Column: Text -->
             <div class="hero-text-side fade-up">
 
-                <h3 class="hero-greeting">Hi, I'm Dhivakar</h3>
-                <h1 class="hero-headline">Full Stack AI & <br> <span class="highlight-text">Web Developer</span></h1>
+                <h3 class="hero-greeting">Hi, I'm</h3>
+                <h1 class="hero-headline">Dhivakar G</h1>
+                <h2 class="hero-role">Full Stack AI & <span class="highlight-text">Web Developer</span></h2>
                 <p class="hero-bio">Passionate about crafting high-performance digital experiences that merge artificial
                     intelligence with modern web technologies.</p>
                 <div class="hero-actions">
@@ -99,14 +99,41 @@
 
             <!-- Right Column: Visuals -->
             <div class="hero-visual-side fade-up delay-1">
-                <div class="visual-box glass-pedestal">
-                    <div class="glass-pedestal-glow"></div>
+                <div class="visual-box hexagon-profile">
+                    <!-- Background Wavy Lines -->
+                    <svg class="hero-waves-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(100, 100)">
+                            <!-- Abstract waves -->
+                            <path d="M -80,40 Q -40,-30 0,20 T 80,-40" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M -60,60 Q -20,-10 20,40 T 100,-20" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M -90,10 Q -50,-50 -10,0 T 70,-60" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+                        <g transform="rotate(180 100 100) translate(100, 100)">
+                            <!-- Mirrored abstract waves -->
+                            <path d="M -80,40 Q -40,-30 0,20 T 80,-40" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M -60,60 Q -20,-10 20,40 T 100,-20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+
                     <img src="assets/dhivakar.png" alt="Dhivakar G" class="main-profile-img">
-                    <div class="floating-badges">
-                        <div class="tech-badge badge-1"><i class="fas fa-brain"></i> AI Engineer</div>
-                        <div class="tech-badge badge-2"><i class="fab fa-react"></i> Full Stack</div>
-                    </div>
                 </div>
+
+                <!-- Circular Download Button overlapping bottom -->
+                <a href="assets/Dhivakar_Resume.pdf" class="circular-download-btn" target="_blank">
+                    <div class="circular-text">
+                        <svg viewBox="0 0 100 100">
+                            <path id="circlePath" d="M 50, 50 m -32, 0 a 32,32 0 1,1 64,0 a 32,32 0 1,1 -64,0" fill="none"/>
+                            <text>
+                                <textPath href="#circlePath" startOffset="0%">
+                                    DOWNLOAD CV • DOWNLOAD CV • 
+                                </textPath>
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="circular-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
@@ -116,12 +143,24 @@
         <div class="container">
             <div class="about-wrapper">
                 <div class="about-image fade-up">
-                    <div class="image-box id-card-style">
-                        <img src="assets/dhivakar.png" alt="Dhivakar" class="about-img">
-                        <div class="id-card-banner">
-                            <span class="banner-text">Dhivakar</span>
-                        </div>
-                        <div class="img-border"></div>
+                    <div class="circular-image-box">
+                        <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="wavy-bg-svg">
+                            <g transform="rotate(-15 50 100)">
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 20 120 C 20 50, 70 50, 70 120" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 10 125 C 10 40, 80 40, 80 125" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 0 130 C 0 30, 90 30, 90 130" />
+                            </g>
+                            <g transform="rotate(15 150 120)">
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 120 140 C 120 80, 160 80, 160 140" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 110 145 C 110 65, 170 65, 170 145" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 100 150 C 100 50, 180 50, 180 150" />
+                            </g>
+                            <g transform="rotate(-10 190 160)">
+                                <path fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" d="M 170 160 C 170 120, 210 120, 210 160" />
+                                <path fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" d="M 160 165 C 160 105, 220 105, 220 165" />
+                            </g>
+                        </svg>
+                        <img src="assets/dhivakar.png" alt="Dhivakar" class="about-img-circle">
                     </div>
                 </div>
                 <div class="about-text fade-up delay-1">
@@ -358,60 +397,54 @@
             <div class="projects-grid">
                 <!-- Project 1 -->
                 <div class="project-card fade-up">
-                    <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070"
-                            alt="Agromind AI" class="project-img">
-                        <div class="project-overlay">
-                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank"
-                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                    <div class="project-card-inner">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070"
+                                alt="Agromind AI" class="project-img">
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">Agromind ai</h3>
-                        <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis and
-                            predictive insights.</p>
-                        <div class="project-tags">
-                            <span class="tag">JavaScript</span>
+                        <div class="project-info">
+                            <h3 class="project-title">Agromind ai</h3>
+                            <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis and predictive insights.</p>
+                            <div class="project-tags">
+                                <span class="tag">JavaScript</span>
+                            </div>
+                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
                 <div class="project-card fade-up delay-1">
-                    <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070"
-                            alt="DentalVoiceAgent" class="project-img">
-                        <div class="project-overlay">
-                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank"
-                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                    <div class="project-card-inner">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070"
+                                alt="DentalVoiceAgent" class="project-img">
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">DentalVoiceAgent</h3>
-                        <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient
-                            management and scheduling.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
+                        <div class="project-info">
+                            <h3 class="project-title">DentalVoiceAgent</h3>
+                            <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient management and scheduling.</p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span>
+                            </div>
+                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
                 <div class="project-card fade-up delay-2">
-                    <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072"
-                            alt="Driver Safety" class="project-img">
-                        <div class="project-overlay">
-                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank"
-                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                    <div class="project-card-inner">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072"
+                                alt="Driver Safety" class="project-img">
                         </div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">Driver_Safety</h3>
-                        <p class="project-desc">Full-stack project focused on driver behavior monitoring and real-time
-                            safety alerts.</p>
-                        <div class="project-tags">
-                            <span class="tag">Jupyter Notebook</span>
+                        <div class="project-info">
+                            <h3 class="project-title">Driver_Safety</h3>
+                            <p class="project-desc">Full-stack project focused on driver behavior monitoring and real-time safety alerts.</p>
+                            <div class="project-tags">
+                                <span class="tag">Jupyter Notebook</span>
+                            </div>
+                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
