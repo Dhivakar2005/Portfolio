@@ -4,6 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of Dhivakar G, a Full Stack AI & Web Developer specializing in high-performance digital experiences and modern web technologies.">
+    <meta name="keywords"
+        content="Dhivakar G, Full Stack Developer, AI Developer, Web Developer, Portfolio, Software Engineer, React, Node.js, Python, Coimbatore">
+    <meta name="author" content="Dhivakar G">
+    <meta property="og:title" content="Dhivakar G - Professional Portfolio">
+    <meta property="og:description"
+        content="Portfolio of Dhivakar G, a Full Stack AI & Web Developer specializing in high-performance digital experiences and modern web technologies.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/dhivakar.png">
     <title>Dhivakar G - Professional Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +25,28 @@
     <link rel="stylesheet" href="style.css">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/Dhivs.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="preloader-active">
+    <!-- Screen Split Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-panel left-panel">
+            <div class="logo-half left-half">
+                <div class="logo-ring-outer"></div>
+                <div class="logo-ring-inner"></div>
+                <span class="loader-logo-char">D</span>
+            </div>
+        </div>
+        <div class="preloader-panel right-panel">
+            <div class="logo-half right-half">
+                <div class="logo-ring-outer"></div>
+                <div class="logo-ring-inner"></div>
+                <span class="loader-logo-char">D</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Navbar -->
     <header class="navbar" id="navbar">
         <div class="nav-container">
@@ -29,8 +58,8 @@
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#projects" class="nav-link">Projects</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="#blog" class="nav-link">Blog</a>
+                <a href="#certificates" class="nav-link">Certificates</a>
+                <a href="#newsletter" class="nav-link">Newsletter</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
             <button class="nav-toggle" id="drawer-toggle" aria-label="Toggle Navigation">
@@ -54,8 +83,8 @@
             <a href="#about" class="drawer-link">About</a>
             <a href="#skills" class="drawer-link">Skills</a>
             <a href="#projects" class="drawer-link">Projects</a>
-            <a href="#services" class="drawer-link">Services</a>
-            <a href="#blog" class="drawer-link">Blog</a>
+            <a href="#certificates" class="drawer-link">Certificates</a>
+            <a href="#newsletter" class="drawer-link">Newsletter</a>
             <a href="#contact" class="drawer-link">Contact</a>
         </nav>
         <div class="drawer-footer">
@@ -75,68 +104,46 @@
     <div class="drawer-overlay" id="drawer-overlay"></div>
 
     <!-- Home (Hero) Section -->
-    <section id="home" class="hero section dark-section">
+    <section id="home" class="hero">
         <div class="hero-pattern-bg" style="background-image: url('assets/bg.jpg');"></div>
         <div class="hero-bg-overlay"></div>
-        <div class="hero-particles" id="particles"></div>
 
-        <div class="container hero-split">
-            <!-- Left Column: Text -->
-            <div class="hero-text-side fade-up">
+        <!-- Background Text (Big Name) -->
+        <div class="hero-bg-text">Dhivakar</div>
 
-                <h3 class="hero-greeting">Hi, I'm</h3>
-                <h1 class="hero-headline">Dhivakar G</h1>
-                <h2 class="hero-role">Full Stack AI & <span class="highlight-text">Web Developer</span></h2>
-                <p class="hero-bio">Passionate about crafting high-performance digital experiences that merge artificial
-                    intelligence with modern web technologies.</p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-hero-works glow-btn">
-                        <span class="btn-text">See my works</span>
-                        <span class="btn-arrow-icon"><i class="fas fa-arrow-right"></i></span>
-                    </a>
-                </div>
-            </div>
+        <!-- Layer 1: Base Portrait -->
+        <div class="portrait-layer base-portrait"></div>
 
-            <!-- Right Column: Visuals -->
-            <div class="hero-visual-side fade-up delay-1">
-                <div class="visual-box hexagon-profile">
-                    <!-- Background Wavy Lines -->
-                    <svg class="hero-waves-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                        <g transform="translate(100, 100)">
-                            <!-- Abstract waves -->
-                            <path d="M -80,40 Q -40,-30 0,20 T 80,-40" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M -60,60 Q -20,-10 20,40 T 100,-20" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M -90,10 Q -50,-50 -10,0 T 70,-60" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-                        </g>
-                        <g transform="rotate(180 100 100) translate(100, 100)">
-                            <!-- Mirrored abstract waves -->
-                            <path d="M -80,40 Q -40,-30 0,20 T 80,-40" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M -60,60 Q -20,-10 20,40 T 100,-20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
-                        </g>
-                    </svg>
+        <!-- Layer 2: Two low-opacity reveal trail layers -->
+        <div id="reveal-trail-2" class="portrait-layer reveal-trail reveal-trail-2"></div>
+        <div id="reveal-trail-1" class="portrait-layer reveal-trail reveal-trail-1"></div>
 
-                    <img src="assets/dhivakar.png" alt="Dhivakar G" class="main-profile-img">
-                </div>
+        <!-- Layer 3: Main reveal layer -->
+        <div id="reveal-main" class="portrait-layer reveal-main"></div>
 
-                <!-- Circular Download Button overlapping bottom -->
-                <a href="assets/Dhivakar_Resume.pdf" class="circular-download-btn" target="_blank">
-                    <div class="circular-text">
-                        <svg viewBox="0 0 100 100">
-                            <path id="circlePath" d="M 50, 50 m -32, 0 a 32,32 0 1,1 64,0 a 32,32 0 1,1 -64,0" fill="none"/>
-                            <text>
-                                <textPath href="#circlePath" startOffset="0%">
-                                    DOWNLOAD CV • DOWNLOAD CV • 
-                                </textPath>
-                            </text>
-                        </svg>
-                    </div>
-                    <div class="circular-icon">
-                        <i class="fas fa-download"></i>
-                    </div>
-                </a>
-            </div>
-        </div>
     </section>
+
+    <!-- Scrolling Marquee Banner -->
+    <div class="marquee-section">
+        <div class="marquee-content">
+            <span>Web Design <i class="fas fa-plus marquee-icon"></i> App Design <i
+                    class="fas fa-plus marquee-icon"></i> Dashboard Design <i class="fas fa-plus marquee-icon"></i> SEO
+                Optimization <i class="fas fa-plus marquee-icon"></i> AI Integration <i
+                    class="fas fa-plus marquee-icon"></i></span>
+            <span>Web Design <i class="fas fa-plus marquee-icon"></i> App Design <i
+                    class="fas fa-plus marquee-icon"></i> Dashboard Design <i class="fas fa-plus marquee-icon"></i> SEO
+                Optimization <i class="fas fa-plus marquee-icon"></i> AI Integration <i
+                    class="fas fa-plus marquee-icon"></i></span>
+            <span>Web Design <i class="fas fa-plus marquee-icon"></i> App Design <i
+                    class="fas fa-plus marquee-icon"></i> Dashboard Design <i class="fas fa-plus marquee-icon"></i> SEO
+                Optimization <i class="fas fa-plus marquee-icon"></i> AI Integration <i
+                    class="fas fa-plus marquee-icon"></i></span>
+            <span>Web Design <i class="fas fa-plus marquee-icon"></i> App Design <i
+                    class="fas fa-plus marquee-icon"></i> Dashboard Design <i class="fas fa-plus marquee-icon"></i> SEO
+                Optimization <i class="fas fa-plus marquee-icon"></i> AI Integration <i
+                    class="fas fa-plus marquee-icon"></i></span>
+        </div>
+    </div>
 
     <!-- About Section -->
     <section id="about" class="about section section-reveal">
@@ -144,20 +151,29 @@
             <div class="about-wrapper">
                 <div class="about-image fade-up">
                     <div class="circular-image-box">
-                        <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="wavy-bg-svg">
+                        <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+                            class="wavy-bg-svg">
                             <g transform="rotate(-15 50 100)">
-                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 20 120 C 20 50, 70 50, 70 120" />
-                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 10 125 C 10 40, 80 40, 80 125" />
-                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 0 130 C 0 30, 90 30, 90 130" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"
+                                    d="M 20 120 C 20 50, 70 50, 70 120" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"
+                                    d="M 10 125 C 10 40, 80 40, 80 125" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"
+                                    d="M 0 130 C 0 30, 90 30, 90 130" />
                             </g>
                             <g transform="rotate(15 150 120)">
-                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 120 140 C 120 80, 160 80, 160 140" />
-                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 110 145 C 110 65, 170 65, 170 145" />
-                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" d="M 100 150 C 100 50, 180 50, 180 150" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"
+                                    d="M 120 140 C 120 80, 160 80, 160 140" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"
+                                    d="M 110 145 C 110 65, 170 65, 170 145" />
+                                <path fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"
+                                    d="M 100 150 C 100 50, 180 50, 180 150" />
                             </g>
                             <g transform="rotate(-10 190 160)">
-                                <path fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" d="M 170 160 C 170 120, 210 120, 210 160" />
-                                <path fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" d="M 160 165 C 160 105, 220 105, 220 165" />
+                                <path fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"
+                                    stroke-linecap="round" d="M 170 160 C 170 120, 210 120, 210 160" />
+                                <path fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"
+                                    stroke-linecap="round" d="M 160 165 C 160 105, 220 105, 220 165" />
                             </g>
                         </svg>
                         <img src="assets/dhivakar.png" alt="Dhivakar" class="about-img-circle">
@@ -404,11 +420,13 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Agromind ai</h3>
-                            <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis and predictive insights.</p>
+                            <p class="project-desc">Next-generation Smart Farming Assistant with AI-driven crop analysis
+                                and predictive insights.</p>
                             <div class="project-tags">
                                 <span class="tag">JavaScript</span>
                             </div>
-                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Dhivakar2005/Agromind-ai" target="_blank"
+                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
@@ -422,11 +440,13 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">DentalVoiceAgent</h3>
-                            <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient management and scheduling.</p>
+                            <p class="project-desc">AI-powered dental assistant platform for voice-enabled patient
+                                management and scheduling.</p>
                             <div class="project-tags">
                                 <span class="tag">Python</span>
                             </div>
-                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Dhivakar2005/DentalVoiceAgent" target="_blank"
+                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
@@ -440,11 +460,13 @@
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Driver_Safety</h3>
-                            <p class="project-desc">Full-stack project focused on driver behavior monitoring and real-time safety alerts.</p>
+                            <p class="project-desc">Full-stack project focused on driver behavior monitoring and
+                                real-time safety alerts.</p>
                             <div class="project-tags">
                                 <span class="tag">Jupyter Notebook</span>
                             </div>
-                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank" class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/Dhivakar2005/Driver_Safety" target="_blank"
+                                class="project-link-icon"><i class="fas fa-external-link-alt"></i></a>
                         </div>
                     </div>
                 </div>
@@ -452,9 +474,9 @@
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services section dark-section section-reveal">
-        <div class="services-border services-border-top">
+    <!-- Certificates Section -->
+    <section id="certificates" class="certificates section dark-section section-reveal">
+        <div class="certificates-border certificates-border-top">
             <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
                 <defs>
                     <filter id="torn-paper-top" x="-20%" y="-20%" width="140%" height="140%">
@@ -467,82 +489,57 @@
                     filter="url(#torn-paper-top)" />
             </svg>
         </div>
-        <div class="container services-split">
+        <div class="container certificates-split">
             <!-- Left Side: Title & Description -->
-            <div class="services-header-side fade-up">
-                <span class="services-subtitle">What I Offer</span>
-                <h2 class="section-title text-left">My Services</h2>
-                <p class="services-desc">I deliver exceptional digital solutions tailored to your needs, combining
-                    high-end design with cutting-edge engineering.</p>
-                <div class="services-nav">
-                    <button class="nav-btn prev" id="services-prev"><i class="fas fa-chevron-left"></i></button>
-                    <button class="nav-btn next" id="services-next"><i class="fas fa-chevron-right"></i></button>
+            <div class="certificates-header-side fade-up">
+                <span class="certificates-subtitle">Credentials & Achievements</span>
+                <h2 class="section-title text-left">My Certificates</h2>
+                <p class="certificates-desc">A showcase of my professional certifications, achievements, and academic credentials.</p>
+                <div class="certificates-nav">
+                    <button class="nav-btn prev" id="certificates-prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn next" id="certificates-next"><i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
 
             <!-- Right Side: Scrollable Cards -->
-            <div class="services-cards-side fade-up delay-1">
-                <div class="services-slider-container" id="services-slider">
-                    <!-- Card 1 -->
-                    <div class="service-card">
-                        <div class="corner-tick"></div>
-                        <div class="service-header">
-                            <div class="service-icon-box">
-                                <i class="fas fa-desktop"></i>
-                            </div>
-                            <span class="service-price">From $999</span>
-                        </div>
-                        <h3 class="service-title">Web Dev</h3>
-                        <p class="service-desc">Building high-performance, responsive websites with modern AI-driven
-                            features and seamless interactivity.</p>
-                        <a href="#contact" class="btn service-btn">Get Started</a>
-                    </div>
-                    <!-- Card 2 -->
-                    <div class="service-card">
-                        <div class="corner-tick"></div>
-                        <div class="service-header">
-                            <div class="service-icon-box">
-                                <i class="fas fa-search"></i>
-                            </div>
-                            <span class="service-price">From $499</span>
-                        </div>
-                        <h3 class="service-title">SEO</h3>
-                        <p class="service-desc">Optimizing your digital presence for maximum search visibility, organic
-                            growth, and top-tier rankings.</p>
-                        <a href="#contact" class="btn service-btn">Get Started</a>
-                    </div>
-                    <!-- Card 3 -->
-                    <div class="service-card">
-                        <div class="corner-tick"></div>
-                        <div class="service-header">
-                            <div class="service-icon-box">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <span class="service-price">From $1499</span>
-                        </div>
-                        <h3 class="service-title">AI Integration</h3>
-                        <p class="service-desc">Seamlessly integrating advanced AI models, conversational agents, and
-                            automation into your workflows.</p>
-                        <a href="#contact" class="btn service-btn">Get Started</a>
-                    </div>
-                    <!-- Card 4 -->
-                    <div class="service-card">
-                        <div class="corner-tick"></div>
-                        <div class="service-header">
-                            <div class="service-icon-box">
-                                <i class="fas fa-paint-brush"></i>
-                            </div>
-                            <span class="service-price">From $799</span>
-                        </div>
-                        <h3 class="service-title">UI/UX Design</h3>
-                        <p class="service-desc">Creating intuitive, stunning user experiences that blend luxury
-                            aesthetics with extreme accessibility.</p>
-                        <a href="#contact" class="btn service-btn">Get Started</a>
-                    </div>
+            <div class="certificates-cards-side fade-up delay-1">
+                <div class="certificates-slider-container" id="certificates-slider">
+                    <!-- Certificate 1 -->
+                    <a href="assets/certificates/cert1.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert1.jpg" alt="Certificate 1">
+                    </a>
+                    <!-- Certificate 2 -->
+                    <a href="assets/certificates/cert2.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert2.jpg" alt="Certificate 2">
+                    </a>
+                    <!-- Certificate 3 -->
+                    <a href="assets/certificates/cert3.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert3.jpg" alt="Certificate 3">
+                    </a>
+                    <!-- Certificate 4 -->
+                    <a href="assets/certificates/cert4.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert4.jpg" alt="Certificate 4">
+                    </a>
+                    <!-- Certificate 5 -->
+                    <a href="assets/certificates/cert5.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert5.jpg" alt="Certificate 5">
+                    </a>
+                    <!-- Certificate 6 -->
+                    <a href="assets/certificates/cert6.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert6.jpg" alt="Certificate 6">
+                    </a>
+                    <!-- Certificate 7 -->
+                    <a href="assets/certificates/cert7.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert7.jpg" alt="Certificate 7">
+                    </a>
+                    <!-- Certificate 8 -->
+                    <a href="assets/certificates/cert8.jpg" target="_blank" class="certificate-img-card">
+                        <img src="assets/certificates/cert8.jpg" alt="Certificate 8">
+                    </a>
                 </div>
             </div>
         </div>
-        <div class="services-border services-border-bottom">
+        <div class="certificates-border certificates-border-bottom">
             <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
                 <defs>
                     <filter id="torn-paper-bottom" x="-20%" y="-20%" width="140%" height="140%">
@@ -557,21 +554,97 @@
         </div>
     </section>
 
-    <!-- Blog Section -->
-    <section id="blog" class="blog section section-reveal">
-        <div class="container">
-            <div class="section-header fade-up">
-                <h2 class="section-title">Latest Articles</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="blog-split-container" id="blog-container">
-                <div class="blog-loading">
-                    <i class="fas fa-circle-notch fa-spin"></i>
-                    <p>Fetching recently posted articles...</p>
+    <!-- Combined Why Hire Me & Newsletter Wrapper for Shared Background Image -->
+    <div class="hire-newsletter-wrapper">
+        <!-- Single Background Image spanning both sections -->
+        <img src="assets/revel.png" class="shared-bg-img" alt="">
+
+        <!-- Why Hire Me Section -->
+        <section id="why-hire-me" class="why-hire-me section section-reveal">
+            <div class="container">
+                <div class="why-hire-split">
+                    <div class="why-hire-header fade-up">
+                        <h2 class="section-title text-left">Why Hire Me?</h2>
+                        <div class="title-underline left"></div>
+                        <p class="mt-3" style="color: var(--text-secondary); max-width: 400px;">I bring a unique combination
+                            of technical expertise, creative problem-solving, and a commitment to delivering high-quality
+                            digital products.</p>
+                    </div>
+                    <div class="why-hire-modern-list">
+                        <div class="hire-item fade-up">
+                            <div class="hire-icon-modern"><i class="fas fa-rocket"></i></div>
+                            <div class="hire-text-modern">
+                                <h3 class="hire-title-modern">Fast & Optimized</h3>
+                                <p>I build high-performance web applications tailored for speed, ensuring a seamless user
+                                    experience across all devices.</p>
+                            </div>
+                        </div>
+                        <div class="hire-item fade-up delay-1">
+                            <div class="hire-icon-modern"><i class="fas fa-brain"></i></div>
+                            <div class="hire-text-modern">
+                                <h3 class="hire-title-modern">AI-Driven Solutions</h3>
+                                <p>Integrating modern Artificial Intelligence and Machine Learning models to give your
+                                    product a cutting-edge advantage.</p>
+                            </div>
+                        </div>
+                        <div class="hire-item fade-up delay-2">
+                            <div class="hire-icon-modern"><i class="fas fa-code"></i></div>
+                            <div class="hire-text-modern">
+                                <h3 class="hire-title-modern">Clean & Scalable Code</h3>
+                                <p>Writing robust, maintainable, and well-documented code that scales as your business
+                                    grows.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section id="newsletter" class="newsletter section dark-section section-reveal">
+            <div class="newsletter-border newsletter-border-top">
+                <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                    <defs>
+                        <filter id="torn-paper-top-news" x="-20%" y="-20%" width="140%" height="140%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.04" numOctaves="5" result="noise" />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R"
+                                yChannelSelector="G" />
+                        </filter>
+                    </defs>
+                    <path d="M-50,-20 L1490,-20 L1490,40 Q1080,50 720,40 Q360,30 -50,40 Z" fill="var(--bg-color)"
+                        filter="url(#torn-paper-top-news)" />
+                </svg>
+            </div>
+            <div class="container">
+                <div class="newsletter-horizontal fade-up">
+                    <div class="newsletter-info">
+                        <span class="newsletter-tag">Stay Updated</span>
+                        <h2 class="newsletter-title-modern">Stay in the Loop</h2>
+                        <p class="newsletter-desc-modern">Subscribe for the latest articles, resources, and updates.</p>
+                    </div>
+                    <div class="newsletter-action">
+                        <form class="newsletter-form-inline" id="newsletter-form">
+                            <input type="email" placeholder="Email Address" required class="newsletter-input-inline">
+                            <button type="submit" class="btn btn-primary subscribe-btn-inline">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="newsletter-border newsletter-border-bottom">
+                <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                    <defs>
+                        <filter id="torn-paper-bottom-news" x="-20%" y="-20%" width="140%" height="140%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.04" numOctaves="5" result="noise" />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R"
+                                yChannelSelector="G" />
+                        </filter>
+                    </defs>
+                    <path d="M-50,100 L1490,100 L1490,40 Q1080,30 720,40 Q360,50 -50,40 Z" fill="var(--bg-color)"
+                        filter="url(#torn-paper-bottom-news)" />
+                </svg>
+            </div>
+        </section>
+    </div>
 
     <!-- Contact Section -->
     <section id="contact" class="contact section section-reveal">
@@ -598,7 +671,7 @@
                             <div class="method-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div class="method-details">
                                 <h4>Location</h4>
-                                <span>Chennai, India</span>
+                                <span>Coimbatore, India</span>
                             </div>
                         </div>
                     </div>
@@ -664,7 +737,7 @@
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
                         <li><a href="#projects">Projects</a></li>
-                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -680,7 +753,7 @@
                 <div class="footer-col fade-up delay-3">
                     <h4>Contact Info</h4>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-map-marker-alt"></i> Chennai, India</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Coimbatore, India</li>
                         <li><i class="fas fa-envelope"></i> dhivs838@gmail.com</li>
                         <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
                     </ul>
@@ -695,6 +768,7 @@
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>
 </body>
 

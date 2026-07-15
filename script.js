@@ -1,4 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // 00. Force Scroll to Top on Refresh
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // 0. Screen Split Preloader Control
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        // Trigger preloader fadeout on page load or after a minimum aesthetic delay
+        const removePreloader = () => {
+            preloader.classList.add('loaded');
+            document.body.classList.remove('preloader-active');
+            
+            // Completely hide it after transition finishes (800ms)
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 800);
+        };
+
+        if (document.readyState === 'complete') {
+            setTimeout(removePreloader, 1200);
+        } else {
+            window.addEventListener('load', () => {
+                setTimeout(removePreloader, 1200);
+            });
+        }
+    }
+
     // 1. Mobile Menu Toggle
     const drawerToggle = document.getElementById('drawer-toggle');
     const drawerClose = document.getElementById('drawer-close');
@@ -41,7 +70,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', () => {
         // Sticky Navbar
-        if (window.scrollY > 50) {
+        const heroSection = document.getElementById('home');
+        const triggerHeight = heroSection ? heroSection.offsetHeight / 2 : 50;
+        
+        if (window.scrollY > triggerHeight) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
@@ -584,26 +616,177 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 10. Services Slider
-    const slider = document.getElementById('services-slider');
-    const prevBtn = document.getElementById('services-prev');
-    const nextBtn = document.getElementById('services-next');
+    // 10. Certificates Slider
+    const slider = document.getElementById('certificates-slider');
+    const prevBtn = document.getElementById('certificates-prev');
+    const nextBtn = document.getElementById('certificates-next');
 
     if (slider && prevBtn && nextBtn) {
         prevBtn.addEventListener('click', () => {
             slider.scrollBy({
-                left: -344, // width of card (320px) + gap (24px)
+                left: -324, // width of card (300px) + gap (24px)
                 behavior: 'smooth'
             });
         });
 
         nextBtn.addEventListener('click', () => {
             slider.scrollBy({
-                left: 344,
+                left: 324,
                 behavior: 'smooth'
             });
         });
     }
+
+    // 11. Hero CSS Radial Mask Reveal Animation
+    const initHeroRevealAnimation = () => {
+        const SPOTLIGHT_RADIUS = 340;
+
+        // Mock useRef values to store raw, eased (smooth), and trail positions
+        const raw = { current: { x: -999, y: -999 } };
+        const smooth = { current: { x: -999, y: -999 } };
+        const trail1 = { current: { x: -999, y: -999 } };
+        const trail2 = { current: { x: -999, y: -999 } };
+
+        // Mock refs for DOM elements
+        const mainRevealRef = { current: document.getElementById('reveal-main') };
+        const trail1Ref = { current: document.getElementById('reveal-trail-1') };
+        const trail2Ref = { current: document.getElementById('reveal-trail-2') };
+
+        const hero = document.getElementById('home');
+        if (!hero || !mainRevealRef.current) return;
+
+        let isTouchTracking = false;
+        let animationFrameId = null;
+
+        // Helper to check for coarse-pointer devices and get main radius
+        const getMainRadius = () => {
+            if (window.matchMedia('(pointer: coarse)').matches) {
+                const vw = window.innerWidth * 0.58;
+                return Math.min(vw, 240);
+            }
+            return SPOTLIGHT_RADIUS;
+        };
+
+        // Pointer move event handler
+        const handlePointerMove = (e) => {
+            const rect = hero.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (e.pointerType === 'touch') {
+                if (isTouchTracking) {
+                    raw.current.x = x;
+                    raw.current.y = y;
+                }
+            } else {
+                // Mouse/trackpad/pen: continuously update the raw position
+                raw.current.x = x;
+                raw.current.y = y;
+            }
+        };
+
+        // Pointer down event handler (touch-only activation)
+        const handlePointerDown = (e) => {
+            if (e.pointerType === 'touch') {
+                isTouchTracking = true;
+                const rect = hero.getBoundingClientRect();
+                const touchX = e.clientX - rect.left;
+                const touchY = e.clientY - rect.top;
+
+                // Update the reveal immediately to the touch location
+                raw.current.x = touchX;
+                raw.current.y = touchY;
+                smooth.current.x = touchX;
+                smooth.current.y = touchY;
+                trail1.current.x = touchX;
+                trail1.current.y = touchY;
+                trail2.current.x = touchX;
+                trail2.current.y = touchY;
+
+                if (hero.setPointerCapture) {
+                    hero.setPointerCapture(e.pointerId);
+                }
+            }
+        };
+
+        // Pointer up/cancel event handler
+        const handlePointerEnd = (e) => {
+            if (e.pointerType === 'touch') {
+                isTouchTracking = false;
+                if (hero.releasePointerCapture) {
+                    try {
+                        hero.releasePointerCapture(e.pointerId);
+                    } catch (err) {}
+                }
+            }
+        };
+
+        // Attach event listeners
+        hero.addEventListener('pointerdown', handlePointerDown);
+        hero.addEventListener('pointermove', handlePointerMove);
+        hero.addEventListener('pointerup', handlePointerEnd);
+        hero.addEventListener('pointercancel', handlePointerEnd);
+
+        // One single requestAnimationFrame loop
+        const animate = () => {
+            // Interpolate smooth toward raw position
+            smooth.current.x += (raw.current.x - smooth.current.x) * 0.11;
+            smooth.current.y += (raw.current.y - smooth.current.y) * 0.11;
+
+            // First trail follows smooth position
+            trail1.current.x += (smooth.current.x - trail1.current.x) * 0.075;
+            trail1.current.y += (smooth.current.y - trail1.current.y) * 0.075;
+
+            // Second trail follows first trail
+            trail2.current.x += (trail1.current.x - trail2.current.x) * 0.055;
+            trail2.current.y += (trail1.current.y - trail2.current.y) * 0.055;
+
+            // Calculate current radii
+            const mainRadius = getMainRadius();
+            const r1 = mainRadius * 0.78;
+            const r2 = mainRadius * 0.58;
+
+            // Directly update CSS properties on DOM elements inside the requestAnimationFrame loop
+            if (mainRevealRef.current) {
+                mainRevealRef.current.style.setProperty('--x', `${smooth.current.x}px`);
+                mainRevealRef.current.style.setProperty('--y', `${smooth.current.y}px`);
+                mainRevealRef.current.style.setProperty('--radius', `${mainRadius}px`);
+            }
+            if (trail1Ref.current) {
+                trail1Ref.current.style.setProperty('--x', `${trail1.current.x}px`);
+                trail1Ref.current.style.setProperty('--y', `${trail1.current.y}px`);
+                trail1Ref.current.style.setProperty('--radius', `${r1}px`);
+            }
+            if (trail2Ref.current) {
+                trail2Ref.current.style.setProperty('--x', `${trail2.current.x}px`);
+                trail2Ref.current.style.setProperty('--y', `${trail2.current.y}px`);
+                trail2Ref.current.style.setProperty('--radius', `${r2}px`);
+            }
+
+            animationFrameId = requestAnimationFrame(animate);
+        };
+
+        // Start animation loop on mount (load/init)
+        animate();
+
+        // Cleanup on unmount/unload
+        const cleanup = () => {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            hero.removeEventListener('pointerdown', handlePointerDown);
+            hero.removeEventListener('pointermove', handlePointerMove);
+            hero.removeEventListener('pointerup', handlePointerEnd);
+            hero.removeEventListener('pointercancel', handlePointerEnd);
+        };
+
+        window.addEventListener('unload', cleanup);
+    };
+
+    // Initialize Hero Reveal Animation after assets loaded
+    window.addEventListener('load', () => {
+        initHeroRevealAnimation();
+    });
 
     // fetchGitHubProjects(); // Commented out to keep manual HTML control
 });

@@ -1,0 +1,23 @@
+# Dhivakar G - Professional Portfolio
+This website is the professional portfolio of Dhivakar G, a Full Stack AI & Web Developer based in Coimbatore, India. 
+It contains information about his skills, experience, and projects.
+
+## Skills
+- HTML & CSS
+- JavaScript
+- React / Next.js
+- Node.js / Express
+- Python / SQL
+- Figma / UI Design
+
+## Projects
+- Agromind ai: Next-generation Smart Farming Assistant with AI-driven crop analysis and predictive insights.
+- DentalVoiceAgent: AI-powered dental assistant platform for voice-enabled patient management and scheduling.
+- Driver_Safety: Full-stack project focused on driver behavior monitoring and real-time safety alerts.
+
+## Contact
+Email: dhivs838@gmail.com
+GitHub: https://github.com/Dhivakar2005
+LinkedIn: https://www.linkedin.com/in/dhivakar-g/
+Twitter: https://x.com/Dhivakar118241
+Instagram: https://www.instagram.com/its.dhxkar
