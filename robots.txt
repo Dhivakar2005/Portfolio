@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dhivakar2005.github.io/sitemap.xml
+Sitemap: https://dhivakar.dhikrish42.workers.dev/sitemap.xml

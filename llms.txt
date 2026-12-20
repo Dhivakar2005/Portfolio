@@ -4,7 +4,7 @@
 
 This website showcases Dhivakar G's technical expertise, experience, education, featured projects, certifications, and hackathon achievements.
 
-- Website: https://dhivakar2005.github.io/
+- Website: https://dhivakar.dhikrish42.workers.dev/
 - Resume: https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link
 - Location: Coimbatore, India
 - Availability: Available for work
