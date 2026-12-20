@@ -1,23 +1,55 @@
-# Dhivakar G - Professional Portfolio
-This website is the professional portfolio of Dhivakar G, a Full Stack AI & Web Developer based in Coimbatore, India. 
-It contains information about his skills, experience, and projects.
+# Dhivakar G
 
-## Skills
-- HTML & CSS
-- JavaScript
-- React / Next.js
-- Node.js / Express
-- Python / SQL
-- Figma / UI Design
+> Professional portfolio of Dhivakar G — Data Analyst, AI Engineer, and Full Stack Developer based in Coimbatore, India.
 
-## Projects
-- Agromind ai: Next-generation Smart Farming Assistant with AI-driven crop analysis and predictive insights.
-- DentalVoiceAgent: AI-powered dental assistant platform for voice-enabled patient management and scheduling.
-- Driver_Safety: Full-stack project focused on driver behavior monitoring and real-time safety alerts.
+This website showcases Dhivakar G's technical expertise, experience, education, featured projects, certifications, and hackathon achievements.
+
+- Website: https://dhivakar2005.github.io/
+- Resume: https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link
+- Location: Coimbatore, India
+- Availability: Available for work
+
+## About
+Dhivakar G is an aspiring Data Analyst and AI Engineer passionate about transforming raw data into meaningful insights and developing intelligent solutions that create real-world impact. His technical interests span Data Analytics, Artificial Intelligence, Machine Learning, Generative AI, Full-Stack Development, and Cloud Computing (AWS and Google Cloud Platform).
+
+## Core Competencies
+- Artificial Intelligence
+- Data Analytics
+- Full-Stack Development
+- Cloud Computing
+
+## Technical Skills
+- **Programming**: Python, Java, JavaScript, PostgreSQL, MongoDB
+- **Web Development**: React, Node.js, Flask, HTML, CSS
+- **AI & Machine Learning**: TensorFlow, Scikit-learn, LLMs, AI Agents, LangChain, Sarvam AI
+- **Data Analytics**: Pandas, NumPy, EDA, Plotly, Streamlit
+- **Cloud & DevOps**: AWS, GCP, Terraform, Linux, Docker
+- **Tools & Automation**: Git, GitHub, n8n, Twilio, Figma
+
+## Experience
+- **Front-End Development Intern**, Infygain Technologies (June 2025 – July 2025)
+- **Gen AI Intern**, AdroIT Technologies Innovative Solutions (Feb 2025 – Mar 2025)
+
+## Education
+- **B.Tech – Artificial Intelligence & Data Science**, Anna University Regional Campus – Coimbatore (Sep 2023 – Present)
+- **Higher Secondary Education**, Ravilla K.R.A Vidhyashram Matriculation Higher Secondary School, Thoothukudi, Tamil Nadu (Grad. Apr 2023)
+
+## Featured Projects
+- **[Multilingual AI Voice Call Automation](https://github.com/Dhivakar2005/multilingual-ai-voice-call-automation)** (AI Engineering, Automation): End-to-end AI-powered restaurant automation platform handling customer phone orders in Tamil, Tanglish, and English using Sarvam AI, n8n, WhatsApp notifications, React, TypeScript, FastAPI, MongoDB, and Google Sheets sync.
+- **[Customer Intelligence AI Platform](https://github.com/Dhivakar2005/aws-customer-intelligence)** (Machine Learning, Generative AI, AWS): Customer churn prediction and retention intelligence platform powered by XGBoost on Amazon SageMaker, Amazon Bedrock Nova Lite for retention strategies, SHAP explainability, financial impact analysis, and interactive Streamlit dashboards.
+- **[F1 Abu Dhabi GP 2025 Predictions - Machine Learning Model](https://github.com/Dhivakar2005/F1RacePredictor-2025)** (Machine Learning, Data Science): Formula 1 race outcome predictor using FastF1 API data, feature engineering, and a Gradient Boosting Regressor evaluated with MAE, R², and MAPE.
+- **[AURCC Official Website](https://github.com/Siva-techie-003/AURCC-WEBSITE)** (Full-Stack Development, Web Development) | Live: https://www.aurcc.ac.in/: Collaborative official university website built with React, JavaScript, Tailwind CSS, Node.js, and MongoDB. Contributed as a Frontend Developer and SEO Professional.
+
+## Hackathons & Achievements
+- Smart India Hackathon (SIH) 2025 – Served as Team Lead
+- Smart India Hackathon (SIH) 2026 – Served as Team Lead
+- Vyfest – KPR Hackathon
+- International-Level Hackathon – JCT College
+- NIT Hackathon – Website Design Challenge – Served as Team Lead
 
 ## Contact
-Email: dhivs838@gmail.com
-GitHub: https://github.com/Dhivakar2005
-LinkedIn: https://www.linkedin.com/in/dhivakar-g/
-Twitter: https://x.com/Dhivakar118241
-Instagram: https://www.instagram.com/its.dhxkar
+- Email: dhivs838@gmail.com
+- GitHub: https://github.com/Dhivakar2005
+- LinkedIn: https://www.linkedin.com/in/dhivakar-g/
+- X (Twitter): https://x.com/Dhivakar118241
+- Instagram: https://www.instagram.com/its.dhxkar

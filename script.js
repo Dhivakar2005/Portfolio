@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.scrollTo(0, 0);
 
-    // 0. Screen Split Preloader Control
+    // 0. Screen Split Preloader Control (commented out for future use)
+    /*
     const preloader = document.getElementById('preloader');
     if (preloader) {
         // Trigger preloader fadeout on page load or after a minimum aesthetic delay
@@ -27,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
+    */
 
     // 1. Mobile Menu Toggle
     const drawerToggle = document.getElementById('drawer-toggle');
@@ -79,13 +81,17 @@ document.addEventListener('DOMContentLoaded', () => {
             navbar.classList.remove('scrolled');
         }
 
-        // Active Link Highlighting
-        let current = '';
+        // Active Link Highlighting (using document-relative position so nested sections work accurately)
+        const navIds = new Set(Array.from(navItems).map(item => item.getAttribute('href').substring(1)));
+        const scrollProbe = window.scrollY + (navbar ? navbar.offsetHeight : 80) + 120;
+        let current = 'home';
+
         sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - sectionHeight / 3)) {
-                current = section.getAttribute('id');
+            const id = section.getAttribute('id');
+            if (!id || !navIds.has(id)) return;
+            const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+            if (scrollProbe >= sectionTop) {
+                current = id;
             }
         });
 
@@ -787,6 +793,94 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', () => {
         initHeroRevealAnimation();
     });
+
+    // 12. Project Details Popup Modal
+    const projectModal = document.getElementById('project-modal');
+    if (projectModal) {
+        const modalImg = document.getElementById('project-modal-img');
+        const modalTitle = document.getElementById('project-modal-title');
+        const modalDesc = document.getElementById('project-modal-desc');
+        const modalTags = document.getElementById('project-modal-tags');
+        const modalLink = document.getElementById('project-modal-link');
+        const modalLive = document.getElementById('project-modal-live');
+        const modalClose = document.getElementById('project-modal-close');
+        const modalBackdrop = projectModal.querySelector('.project-modal-backdrop');
+
+        const openProjectModal = (card) => {
+            const title = card.dataset.title || '';
+            const desc = card.dataset.desc || '';
+            const img = card.dataset.img || '';
+            const link = card.dataset.link || '#';
+            const live = card.dataset.live || '';
+            const tags = (card.dataset.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
+
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            modalImg.src = img;
+            modalImg.alt = title;
+            modalLink.href = link;
+            if (modalLive) {
+                if (live) {
+                    modalLive.href = live;
+                    modalLive.hidden = false;
+                } else {
+                    modalLive.hidden = true;
+                }
+            }
+            modalTags.innerHTML = tags.map((tag) => `<span class="tag">${tag}</span>`).join('');
+
+            projectModal.classList.add('active');
+            projectModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeProjectModal = () => {
+            projectModal.classList.remove('active');
+            projectModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        document.querySelectorAll('.project-card[data-title]').forEach((card) => {
+            card.addEventListener('click', () => openProjectModal(card));
+        });
+
+        if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeProjectModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+                closeProjectModal();
+            }
+        });
+    }
+
+    // 13. Achievements Popup Modal
+    const achievementsModal = document.getElementById('achievements-modal');
+    const achievementsBtn = document.getElementById('achievements-btn');
+    if (achievementsModal && achievementsBtn) {
+        const achClose = document.getElementById('achievements-modal-close');
+        const achBackdrop = achievementsModal.querySelector('.project-modal-backdrop');
+
+        const openAchievements = () => {
+            achievementsModal.classList.add('active');
+            achievementsModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeAchievements = () => {
+            achievementsModal.classList.remove('active');
+            achievementsModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        achievementsBtn.addEventListener('click', openAchievements);
+        if (achClose) achClose.addEventListener('click', closeAchievements);
+        if (achBackdrop) achBackdrop.addEventListener('click', closeAchievements);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && achievementsModal.classList.contains('active')) {
+                closeAchievements();
+            }
+        });
+    }
 
     // fetchGitHubProjects(); // Commented out to keep manual HTML control
 });
