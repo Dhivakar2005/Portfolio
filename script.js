@@ -69,8 +69,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.getElementById('navbar');
     const sections = document.querySelectorAll('section');
     const navItems = document.querySelectorAll('.drawer-link, .nav-link');
+    const backToTopBtn = document.getElementById('back-to-top');
+    const aboutSection = document.getElementById('about');
+
+    const updateBackToTop = () => {
+        if (!backToTopBtn) return;
+        const showThreshold = aboutSection
+            ? (aboutSection.getBoundingClientRect().top + window.scrollY - 160)
+            : window.innerHeight * 0.75;
+        backToTopBtn.classList.toggle('visible', window.scrollY >= showThreshold);
+    };
+    updateBackToTop();
 
     window.addEventListener('scroll', () => {
+        updateBackToTop();
         // Sticky Navbar
         const heroSection = document.getElementById('home');
         const triggerHeight = heroSection ? heroSection.offsetHeight / 2 : 50;

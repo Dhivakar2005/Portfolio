@@ -1094,6 +1094,9 @@ h6 {
 }
 
 @media (max-width: 767.98px) {
+    .hero {
+        touch-action: pan-y;
+    }
     .portrait-layer {
         height: 85dvh;
         background-position: bottom center;
@@ -1130,11 +1133,20 @@ h6 {
         top: 96px;
         bottom: auto;
         right: 5%;
-        gap: 0.25rem;
+        align-items: flex-end;
+        gap: 0.45rem;
     }
-    .hero-location,
-    .hero-scroll-cue {
+    .hero-location {
         display: none;
+    }
+    .hero-scroll-cue {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    .hero-scroll-line {
+        height: 28px;
     }
 }
 
@@ -3574,6 +3586,17 @@ h6 {
     border: 1px solid rgba(212, 175, 55, 0.2);
     transition: var(--transition);
     z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
 }
 
 .back-to-top:hover {
