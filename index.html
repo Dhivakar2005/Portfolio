@@ -5,17 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Portfolio of Dhivakar G — Data Analyst, AI Engineer, and Full Stack Developer based in Coimbatore, India. Building intelligent AI solutions, data-driven analytics, cloud workflows, and modern web applications.">
+        content="Explore Dhivakar G's portfolio featuring AI engineering, data analytics, machine learning, AWS and GCP projects.">
     <meta name="keywords"
         content="Dhivakar G, Data Analyst, AI Engineer, Full Stack Developer, Machine Learning, Generative AI, LLMs, AI Agents, LangChain, Sarvam AI, Python, AWS, GCP, React, Node.js, Flask, PostgreSQL, MongoDB, Coimbatore, Portfolio">
     <meta name="author" content="Dhivakar G">
+    <link rel="canonical" href="https://dhivakar.dhikrish42.workers.dev/">
     <meta property="og:title" content="Dhivakar G — Data Analyst, AI Engineer &amp; Full Stack Developer">
     <meta property="og:description"
         content="Explore Dhivakar G's portfolio featuring AI voice automation, AWS customer churn intelligence, Formula 1 ML predictions, full-stack web development, certifications, and hackathon achievements.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dhivakar.dhikrish42.workers.dev/">
     <meta property="og:image" content="https://dhivakar.dhikrish42.workers.dev/assets/dhivakar.png">
-    <title>Dhivakar G</title>
+    <title>Dhivakar G | AI Engineer &amp; Data Analyst Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -30,6 +31,8 @@
 </head>
 
 <body>
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Screen Split Preloader (commented out for future use; re-add class="preloader-active" on <body> to enable) -->
     <!--
     <div id="preloader" class="preloader">
@@ -53,10 +56,10 @@
     <!-- Navbar -->
     <header class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#home" class="nav-logo">
-                <img src="assets/Dhivs.png" alt="Dhivakar" class="logo-img">
+            <a href="#home" class="nav-logo" aria-label="Dhivakar G home">
+                <img src="assets/Dhivs.png" alt="Dhivakar G logo" class="logo-img">
             </a>
-            <nav class="nav-links desktop-nav">
+            <nav class="nav-links desktop-nav" aria-label="Primary navigation">
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
@@ -74,14 +77,14 @@
     <!-- Navigation Drawer -->
     <div class="nav-drawer" id="nav-drawer">
         <div class="nav-drawer-header">
-            <a href="#home" class="nav-logo">
-                <img src="assets/Dhivs.png" alt="Dhivakar" class="logo-img" style="filter: none; height: 35px;">
+            <a href="#home" class="nav-logo" aria-label="Dhivakar G home">
+                <img src="assets/Dhivs.png" alt="Dhivakar G logo" class="logo-img" style="filter: none; height: 35px;">
             </a>
             <button class="drawer-close" id="drawer-close" aria-label="Close Navigation">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <nav class="drawer-links">
+        <nav class="drawer-links" aria-label="Mobile navigation">
             <a href="#home" class="drawer-link active">Home</a>
             <a href="#about" class="drawer-link">About</a>
             <a href="#skills" class="drawer-link">Skills</a>
@@ -93,21 +96,23 @@
         <div class="drawer-footer">
             <p>Get in touch</p>
             <div class="drawer-socials">
-                <a href="https://github.com/Dhivakar2005" target="_blank" class="social-icon"><i
+                <a href="https://github.com/Dhivakar2005" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Dhivakar G on GitHub"><i
                         class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" class="social-icon"><i
+                <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Dhivakar G on LinkedIn"><i
                         class="fab fa-linkedin-in"></i></a>
-                <a href="https://x.com/Dhivakar118241" target="_blank" class="social-icon"><i
+                <a href="https://x.com/Dhivakar118241" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Dhivakar G on X"><i
                         class="fab fa-twitter"></i></a>
-                <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"
-                    class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank" rel="noopener noreferrer"
+                    class="social-icon" aria-label="Dhivakar G on Instagram"><i class="fab fa-instagram"></i></a>
             </div>
         </div>
     </div>
     <div class="drawer-overlay" id="drawer-overlay"></div>
 
+    <main id="main-content">
     <!-- Home (Hero) Section -->
     <section id="home" class="hero">
+        <h1 class="sr-only">Dhivakar G &ndash; AI Engineer &amp; Data Analyst</h1>
         <div class="hero-pattern-bg" style="background-image: url('assets/bg.jpg');"></div>
         <div class="hero-bg-overlay"></div>
 
@@ -134,8 +139,8 @@
             <div class="hero-cta-group">
                 <a href="#projects" class="hero-cta-btn hero-cta-primary">Explore My Projects <i
                         class="fas fa-arrow-up-right-from-square"></i></a>
-                <a href="https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link" target="_blank"
-                    class="hero-cta-btn hero-cta-secondary">Download Resume <i class="fas fa-arrow-down"></i></a>
+                <a href="https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link" target="_blank" rel="noopener noreferrer"
+                    class="hero-cta-btn hero-cta-secondary" aria-label="Download Dhivakar G's Resume from Google Drive">Download Resume <i class="fas fa-arrow-down"></i></a>
             </div>
         </div>
 
@@ -231,7 +236,7 @@
                         platforms, including AWS and Google Cloud Platform (GCP). Driven by curiosity and a passion for
                         innovation, I continuously strive to expand my technical knowledge, strengthen my practical
                         skills, and build impactful solutions through continuous learning and experimentation.</p>
-                    <a href="https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link" target="_blank" class="btn btn-purple about-resume-btn">Download
+                    <a href="https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-purple about-resume-btn" aria-label="View Dhivakar G's Resume in Google Drive">Download
                         Resume <i class="fas fa-arrow-down"></i></a>
                 </div>
             </div>
@@ -328,7 +333,7 @@
                         Intelligence, Machine Learning, and Cloud Computing, focusing on transforming data into
                         meaningful insights and developing intelligent applications using modern technologies like AWS
                         and GCP.</p>
-                    <a href="https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link" target="_blank" class="btn btn-purple mt-4">Explore My Resume
+                    <a href="https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-purple mt-4" aria-label="Explore Dhivakar G's Resume in Google Drive">Explore My Resume
                         <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="skills-right fade-up delay-1">
@@ -345,7 +350,7 @@
                         <div class="skills-category-grid">
                             <!-- Programming -->
                             <div class="skill-category-group">
-                                <h4 class="skill-category-title">Programming</h4>
+                                <h3 class="skill-category-title">Programming</h3>
                                 <div class="skill-chips">
                                     <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
                                     <span class="skill-chip"><i class="fab fa-java"></i> Java</span>
@@ -357,7 +362,7 @@
 
                             <!-- Web Development -->
                             <div class="skill-category-group">
-                                <h4 class="skill-category-title">Web Development</h4>
+                                <h3 class="skill-category-title">Web Development</h3>
                                 <div class="skill-chips">
                                     <span class="skill-chip"><i class="fab fa-react"></i> React</span>
                                     <span class="skill-chip"><i class="fab fa-node-js"></i> Node.js</span>
@@ -369,7 +374,7 @@
 
                             <!-- AI & Machine Learning -->
                             <div class="skill-category-group">
-                                <h4 class="skill-category-title">AI &amp; Machine Learning</h4>
+                                <h3 class="skill-category-title">AI &amp; Machine Learning</h3>
                                 <div class="skill-chips">
                                     <span class="skill-chip"><i class="fas fa-project-diagram"></i> TensorFlow</span>
                                     <span class="skill-chip"><i class="fas fa-cogs"></i> Scikit-learn</span>
@@ -382,7 +387,7 @@
 
                             <!-- Data Analytics -->
                             <div class="skill-category-group">
-                                <h4 class="skill-category-title">Data Analytics</h4>
+                                <h3 class="skill-category-title">Data Analytics</h3>
                                 <div class="skill-chips">
                                     <span class="skill-chip"><i class="fas fa-table"></i> Pandas</span>
                                     <span class="skill-chip"><i class="fas fa-cube"></i> NumPy</span>
@@ -394,7 +399,7 @@
 
                             <!-- Cloud & DevOps -->
                             <div class="skill-category-group">
-                                <h4 class="skill-category-title">Cloud &amp; DevOps</h4>
+                                <h3 class="skill-category-title">Cloud &amp; DevOps</h3>
                                 <div class="skill-chips">
                                     <span class="skill-chip"><i class="fab fa-aws"></i> AWS</span>
                                     <span class="skill-chip"><i class="fab fa-google"></i> GCP</span>
@@ -406,7 +411,7 @@
 
                             <!-- Tools & Automation -->
                             <div class="skill-category-group">
-                                <h4 class="skill-category-title">Tools &amp; Automation</h4>
+                                <h3 class="skill-category-title">Tools &amp; Automation</h3>
                                 <div class="skill-chips">
                                     <span class="skill-chip"><i class="fab fa-git-alt"></i> Git</span>
                                     <span class="skill-chip"><i class="fab fa-github"></i> GitHub</span>
@@ -617,11 +622,11 @@
                 <i class="fas fa-times"></i>
             </button>
             <div class="project-modal-img-wrapper">
-                <img id="project-modal-img" src="" alt="" class="project-modal-img">
+                <img id="project-modal-img" src="" alt="Selected project preview" class="project-modal-img">
             </div>
             <div class="project-modal-body">
                 <div class="project-tags" id="project-modal-tags"></div>
-                <h3 id="project-modal-title" class="project-modal-title"></h3>
+                <h3 id="project-modal-title" class="project-modal-title">Project Details</h3>
                 <p id="project-modal-desc" class="project-modal-desc"></p>
                 <div class="project-modal-actions">
                     <a id="project-modal-link" href="#" target="_blank" rel="noopener noreferrer"
@@ -669,35 +674,35 @@
             <div class="certificates-cards-side fade-up delay-1">
                 <div class="certificates-slider-container" id="certificates-slider">
                     <!-- Certificate 1 -->
-                    <a href="assets/certificates/cert1.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert1.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 1">
                         <img src="assets/certificates/cert1.jpg" alt="Certificate 1">
                     </a>
                     <!-- Certificate 2 -->
-                    <a href="assets/certificates/cert2.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert2.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 2">
                         <img src="assets/certificates/cert2.jpg" alt="Certificate 2">
                     </a>
                     <!-- Certificate 3 -->
-                    <a href="assets/certificates/cert3.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert3.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 3">
                         <img src="assets/certificates/cert3.jpg" alt="Certificate 3">
                     </a>
                     <!-- Certificate 4 -->
-                    <a href="assets/certificates/cert4.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert4.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 4">
                         <img src="assets/certificates/cert4.jpg" alt="Certificate 4">
                     </a>
                     <!-- Certificate 5 -->
-                    <a href="assets/certificates/cert5.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert5.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 5">
                         <img src="assets/certificates/cert5.jpg" alt="Certificate 5">
                     </a>
                     <!-- Certificate 6 -->
-                    <a href="assets/certificates/cert6.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert6.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 6">
                         <img src="assets/certificates/cert6.jpg" alt="Certificate 6">
                     </a>
                     <!-- Certificate 7 -->
-                    <a href="assets/certificates/cert7.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert7.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 7">
                         <img src="assets/certificates/cert7.jpg" alt="Certificate 7">
                     </a>
                     <!-- Certificate 8 -->
-                    <a href="assets/certificates/cert8.jpg" target="_blank" class="certificate-img-card">
+                    <a href="assets/certificates/cert8.jpg" target="_blank" rel="noopener noreferrer" class="certificate-img-card" aria-label="View Certificate 8">
                         <img src="assets/certificates/cert8.jpg" alt="Certificate 8">
                     </a>
                 </div>
@@ -759,7 +764,7 @@
     <!-- Combined Why Hire Me & Newsletter Wrapper for Shared Background Image -->
     <div class="hire-newsletter-wrapper">
         <!-- Single Background Image spanning both sections -->
-        <img src="assets/revel.png" class="shared-bg-img" alt="">
+        <img src="assets/revel.png" class="shared-bg-img" alt="Dhivakar wearing futuristic helmet">
 
         <!-- Why Hire Me Section -->
         <section id="why-hire-me" class="why-hire-me section section-reveal">
@@ -880,14 +885,14 @@
                     </div>
 
                     <div class="social-links">
-                        <a href="https://github.com/Dhivakar2005" target="_blank" class="social-icon"><i
+                        <a href="https://github.com/Dhivakar2005" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Dhivakar G on GitHub"><i
                                 class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" class="social-icon"><i
+                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Dhivakar G on LinkedIn"><i
                                 class="fab fa-linkedin-in"></i></a>
-                        <a href="https://x.com/Dhivakar118241" target="_blank" class="social-icon"><i
+                        <a href="https://x.com/Dhivakar118241" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Dhivakar G on X"><i
                                 class="fab fa-twitter"></i></a>
-                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"
-                            class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank" rel="noopener noreferrer"
+                            class="social-icon" aria-label="Dhivakar G on Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
 
@@ -915,27 +920,28 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer dark-section">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col fade-up">
-                    <img src="assets/Dhivs.png" alt="Dhivakar" class="footer-logo-img">
+                    <img src="assets/Dhivs.png" alt="Dhivakar G logo" class="footer-logo-img">
                     <p class="footer-about">Where data meets intelligence. Exploring possibilities, engineering
                         solutions and turning innovative ideas into meaningful digital experiences.
                     </p>
                     <div class="footer-socials">
-                        <a href="https://github.com/Dhivakar2005" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank"><i
+                        <a href="https://github.com/Dhivakar2005" target="_blank" rel="noopener noreferrer" aria-label="Dhivakar G on GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/dhivakar-g/" target="_blank" rel="noopener noreferrer" aria-label="Dhivakar G on LinkedIn"><i
                                 class="fab fa-linkedin-in"></i></a>
-                        <a href="https://x.com/Dhivakar118241" target="_blank"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank"><i
+                        <a href="https://x.com/Dhivakar118241" target="_blank" rel="noopener noreferrer" aria-label="Dhivakar G on X"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/its.dhxkar?igsh=MjFwYzYwbjB0eWk=" target="_blank" rel="noopener noreferrer" aria-label="Dhivakar G on Instagram"><i
                                 class="fab fa-instagram"></i></a>
                     </div>
                 </div>
                 <div class="footer-col fade-up delay-1">
-                    <h4>Quick Links</h4>
+                    <h2>Quick Links</h2>
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
@@ -945,7 +951,7 @@
                     </ul>
                 </div>
                 <div class="footer-col fade-up delay-2">
-                    <h4>Core Competencies</h4>
+                    <h2>Core Competencies</h2>
                     <ul>
                         <li>Artificial Intelligence</li>
                         <li>Data Analytics</li>
@@ -954,7 +960,7 @@
                     </ul>
                 </div>
                 <div class="footer-col fade-up delay-3">
-                    <h4>Contact Info</h4>
+                    <h2>Contact Info</h2>
                     <ul class="footer-contact">
                         <li><i class="fas fa-map-marker-alt"></i> Coimbatore, India</li>
                         <li><i class="fas fa-envelope"></i> dhivs838@gmail.com</li>
@@ -964,7 +970,7 @@
             </div>
             <div class="footer-bottom">
                 <p class="copyright">&copy; <span id="year"></span> Dhivakar G. All rights reserved.</p>
-                <a href="#home" class="back-to-top" id="back-to-top">
+                <a href="#home" class="back-to-top" id="back-to-top" aria-label="Back to top">
                     <i class="fas fa-chevron-up"></i>
                 </a>
             </div>
