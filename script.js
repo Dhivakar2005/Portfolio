@@ -269,22 +269,113 @@ document.addEventListener('DOMContentLoaded', () => {
     if(yearEl) yearEl.textContent = new Date().getFullYear();
 
     // 6. Form Submission (Prevent default for demo)
+    // 6. Contact Form Submission (FormSubmit -> dhivs838@gmail.com)
     const form = document.getElementById('contact-form');
-    if(form) {
-        form.addEventListener('submit', (e) => {
+    if (form) {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btn = form.querySelector('button');
+            const btn = form.querySelector('button[type="submit"]');
             const originalText = btn.innerHTML;
-            btn.innerHTML = 'Sent Successfully <i class="fas fa-check"></i>';
-            btn.style.background = '#4caf50';
-            btn.style.color = 'white';
-            
-            setTimeout(() => {
-                form.reset();
-                btn.innerHTML = originalText;
-                btn.style.background = '';
-                btn.style.color = '';
-            }, 3000);
+            const nameVal = (form.querySelector('#name')?.value || '').trim();
+            const emailVal = (form.querySelector('#email')?.value || '').trim();
+            const subjectVal = (form.querySelector('#subject')?.value || '').trim();
+            const messageVal = (form.querySelector('#message')?.value || '').trim();
+
+            btn.disabled = true;
+            btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/dhivs838@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: nameVal,
+                        email: emailVal,
+                        subject: subjectVal,
+                        message: messageVal,
+                        _subject: `Portfolio Inquiry: ${subjectVal || 'New Message'}`,
+                        _replyto: emailVal,
+                        _template: 'table'
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success !== 'false') {
+                    btn.innerHTML = 'Sent Successfully <i class="fas fa-check"></i>';
+                    btn.style.background = '#4caf50';
+                    btn.style.color = 'white';
+                    form.reset();
+                } else {
+                    throw new Error(data.message || 'Submission failed');
+                }
+            } catch (err) {
+                btn.innerHTML = 'Failed to Send &mdash; Try Again';
+                btn.style.background = '#d9534f';
+                btn.style.color = 'white';
+            } finally {
+                btn.disabled = false;
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 3500);
+            }
+        });
+    }
+
+    // 6b. Newsletter Form Submission (FormSubmit -> dhivs838@gmail.com)
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = newsletterForm.querySelector('button[type="submit"]');
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            const originalText = btn.innerHTML;
+            const subscriberEmail = (emailInput?.value || '').trim();
+
+            btn.disabled = true;
+            btn.innerHTML = 'Subscribing...';
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/dhivs838@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: subscriberEmail,
+                        type: 'Newsletter Subscription',
+                        _subject: 'New Newsletter Subscriber',
+                        _replyto: subscriberEmail,
+                        _template: 'table'
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success !== 'false') {
+                    btn.innerHTML = 'Subscribed! <i class="fas fa-check"></i>';
+                    btn.style.background = '#4caf50';
+                    btn.style.color = 'white';
+                    newsletterForm.reset();
+                } else {
+                    throw new Error(data.message || 'Subscription failed');
+                }
+            } catch (err) {
+                btn.innerHTML = 'Failed &mdash; Try Again';
+                btn.style.background = '#d9534f';
+                btn.style.color = 'white';
+            } finally {
+                btn.disabled = false;
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 3500);
+            }
         });
     }
 
