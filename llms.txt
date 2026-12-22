@@ -10,7 +10,7 @@ This website showcases Dhivakar G's technical expertise, experience, education, 
 - Availability: Available for work
 
 ## About
-Dhivakar G is an aspiring Data Analyst and AI Engineer passionate about transforming raw data into meaningful insights and developing intelligent solutions that create real-world impact. His technical interests span Data Analytics, Artificial Intelligence, Machine Learning, Generative AI, Full-Stack Development, and Cloud Computing (AWS and Google Cloud Platform).
+Dhivakar G is a final-year B.E. student specializing in Artificial Intelligence and Data Science, passionate about transforming raw data into meaningful insights and building intelligent solutions that solve real-world problems. His technical interests and skills span Data Analytics, Artificial Intelligence, Machine Learning, Data Science, Generative AI, Full-Stack Development, and Cloud Computing (AWS and Google Cloud Platform).
 
 ## Core Competencies
 - Artificial Intelligence
