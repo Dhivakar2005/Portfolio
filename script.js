@@ -285,8 +285,11 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/dhivs838@gmail.com', {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                const res = await fetch('https://formsubmit.co/ajax/6fcce23481dd75b1ebe8502fe2b85965', {
                     method: 'POST',
+                    signal: controller.signal,
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
@@ -298,9 +301,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         message: messageVal,
                         _subject: `Portfolio Inquiry: ${subjectVal || 'New Message'}`,
                         _replyto: emailVal,
+                        _captcha: 'false',
                         _template: 'table'
                     })
                 });
+                clearTimeout(timeoutId);
 
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success !== 'false') {
@@ -340,8 +345,11 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.innerHTML = 'Subscribing...';
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/dhivs838@gmail.com', {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                const res = await fetch('https://formsubmit.co/ajax/6fcce23481dd75b1ebe8502fe2b85965', {
                     method: 'POST',
+                    signal: controller.signal,
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
@@ -351,9 +359,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         type: 'Newsletter Subscription',
                         _subject: 'New Newsletter Subscriber',
                         _replyto: subscriberEmail,
+                        _captcha: 'false',
                         _template: 'table'
                     })
                 });
+                clearTimeout(timeoutId);
 
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.success !== 'false') {
@@ -889,7 +899,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hero.removeEventListener('pointercancel', handlePointerEnd);
         };
 
-        window.addEventListener('unload', cleanup);
+        window.addEventListener('pagehide', cleanup);
     };
 
     // Initialize Hero Reveal Animation after assets loaded

@@ -1,12 +1,12 @@
 # Dhivakar G
 
-> Professional portfolio of Dhivakar G — Data Analyst, AI Engineer, and Full Stack Developer based in Coimbatore, India.
+> Professional portfolio of Dhivakar G — Data Analyst, AI Engineer, and Full Stack Developer based in Coimbatore, Tamil Nadu, India.
 
 This website showcases Dhivakar G's technical expertise, experience, education, featured projects, certifications, and hackathon achievements.
 
 - Website: https://dhivakar.dhikrish42.workers.dev/
 - Resume: https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link
-- Location: Coimbatore, India
+- Location: Coimbatore, Tamil Nadu, India
 - Availability: Available for work
 
 ## About
