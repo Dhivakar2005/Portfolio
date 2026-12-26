@@ -896,14 +896,20 @@ h6 {
     text-align: center;
 }
 
+picture {
+    display: contents;
+}
+
 .base-portrait {
     z-index: 3;
     background-image: url('assets/dhivakar.png');
+    background-image: image-set(url('assets/dhivakar.webp') type('image/webp'), url('assets/dhivakar.png') type('image/png'));
 }
 
 .reveal-trail {
     z-index: 4;
     background-image: url('assets/revel.png');
+    background-image: image-set(url('assets/revel.webp') type('image/webp'), url('assets/revel.png') type('image/png'));
     will-change: mask-image, -webkit-mask-image;
     -webkit-mask-image: radial-gradient(circle var(--radius) at var(--x) var(--y), black 0%, black 38%, rgba(0, 0, 0, 0.82) 56%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.12) 87%, transparent 100%);
     mask-image: radial-gradient(circle var(--radius) at var(--x) var(--y), black 0%, black 38%, rgba(0, 0, 0, 0.82) 56%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.12) 87%, transparent 100%);
@@ -921,6 +927,7 @@ h6 {
 .reveal-main {
     z-index: 5;
     background-image: url('assets/revel.png');
+    background-image: image-set(url('assets/revel.webp') type('image/webp'), url('assets/revel.png') type('image/png'));
     will-change: mask-image, -webkit-mask-image;
     -webkit-mask-image: radial-gradient(circle var(--radius) at var(--x) var(--y), black 0%, black 38%, rgba(0, 0, 0, 0.82) 56%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.12) 87%, transparent 100%);
     mask-image: radial-gradient(circle var(--radius) at var(--x) var(--y), black 0%, black 38%, rgba(0, 0, 0, 0.82) 56%, rgba(0, 0, 0, 0.42) 72%, rgba(0, 0, 0, 0.12) 87%, transparent 100%);
