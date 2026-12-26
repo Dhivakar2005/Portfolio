@@ -923,20 +923,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = card.dataset.title || '';
             const desc = card.dataset.desc || '';
             const img = card.dataset.img || '';
-            const link = card.dataset.link || '#';
-            const live = card.dataset.live || '';
+            const link = (card.dataset.link || '').trim();
+            const live = (card.dataset.live || '').trim();
             const tags = (card.dataset.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
 
             modalTitle.textContent = title;
             modalDesc.textContent = desc;
             modalImg.src = img;
             modalImg.alt = title;
-            modalLink.href = link;
+            if (modalLink) {
+                if (link) {
+                    modalLink.href = link;
+                    modalLink.hidden = false;
+                } else {
+                    modalLink.removeAttribute('href');
+                    modalLink.hidden = true;
+                }
+            }
             if (modalLive) {
                 if (live) {
                     modalLive.href = live;
                     modalLive.hidden = false;
                 } else {
+                    modalLive.removeAttribute('href');
                     modalLive.hidden = true;
                 }
             }

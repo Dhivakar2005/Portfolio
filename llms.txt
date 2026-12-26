@@ -1,6 +1,6 @@
 # Dhivakar G
 
-> Professional portfolio of Dhivakar G — Data Analyst, AI Engineer, and Full Stack Developer based in Coimbatore, Tamil Nadu, India.
+> Professional portfolio of Dhivakar G — AI Engineer, Data Scientist, and Cloud Developer based in Coimbatore, Tamil Nadu, India.
 
 This website showcases Dhivakar G's technical expertise, experience, education, featured projects, certifications, and hackathon achievements.
 
@@ -8,15 +8,16 @@ This website showcases Dhivakar G's technical expertise, experience, education, 
 - Resume: https://drive.google.com/drive/folders/1LFJDuVWhyv-Ov_15nNEGtMpaDI_4OWmw?usp=drive_link
 - Location: Coimbatore, Tamil Nadu, India
 - Availability: Available for work
+- Highlights: 7+ Projects, 3+ Hackathons, 11+ Tools & Skills
 
 ## About
-Dhivakar G is a final-year B.E. student specializing in Artificial Intelligence and Data Science, passionate about transforming raw data into meaningful insights and building intelligent solutions that solve real-world problems. His technical interests and skills span Data Analytics, Artificial Intelligence, Machine Learning, Data Science, Generative AI, Full-Stack Development, and Cloud Computing (AWS and Google Cloud Platform).
+Dhivakar G is a final-year B.Tech. student specializing in Artificial Intelligence and Data Science, passionate about transforming raw data into meaningful insights and building intelligent solutions that solve real-world problems. His technical interests and skills span Data Analytics, Artificial Intelligence, Machine Learning, Data Science, Generative AI, Full-Stack Development, and Cloud Computing (AWS and Google Cloud Platform).
 
 ## Core Competencies
 - Artificial Intelligence
 - Data Analytics
-- Full-Stack Development
 - Cloud Computing
+- Full-Stack Development
 
 ## Technical Skills
 - **Programming**: Python, Java, JavaScript, PostgreSQL, MongoDB
@@ -52,5 +53,5 @@ Dhivakar G is a final-year B.E. student specializing in Artificial Intelligence 
 - GitHub: https://github.com/Dhivakar2005
 - LinkedIn: https://www.linkedin.com/in/dhivakar-g/
 - X (Twitter): https://x.com/Dhivakar118241
-- Instagram: https://www.instagram.com/its.dhxkar
+- Instagram: https://www.instagram.com/its.dhxkar/
 - DEV Community: https://dev.to/dhivakar_g/
