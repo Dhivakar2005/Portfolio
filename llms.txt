@@ -1,6 +1,6 @@
 # Dhivakar G
 
-> Professional portfolio of Dhivakar G — AI Engineer, Data Scientist, and Cloud Developer based in Coimbatore, Tamil Nadu, India.
+> Professional portfolio of Dhivakar G — AI Engineer, Data Engineer, and Cloud Developer based in Coimbatore, Tamil Nadu, India.
 
 This website showcases Dhivakar G's technical expertise, experience, education, featured projects, certifications, and hackathon achievements.
 
@@ -52,6 +52,6 @@ Dhivakar G is a final-year B.Tech. student specializing in Artificial Intelligen
 - Email: dhivs838@gmail.com
 - GitHub: https://github.com/Dhivakar2005
 - LinkedIn: https://www.linkedin.com/in/dhivakar-g/
-- X (Twitter): https://x.com/Dhivakar118241
+- X (Twitter): https://x.com/thedhivakar
 - Instagram: https://www.instagram.com/its.dhxkar/
 - DEV Community: https://dev.to/dhivakar_g/
